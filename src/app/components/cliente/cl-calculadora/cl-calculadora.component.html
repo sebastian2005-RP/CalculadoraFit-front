@@ -1,0 +1,227 @@
+ <!-- Calculator Hero Section -->
+    <!--<section class="calculator-hero">
+        <div class="container calculator-hero-content">
+            <h1>Calculadora de Salud Integral</h1>
+            <p>Descubre tu estado de salud actual con nuestra herramienta especializada y recibe recomendaciones personalizadas</p>
+        </div>
+    </section>-->
+    
+    <!-- Calculator Section -->
+    <section class="calculator-section">
+        <div class="container">
+            <div class="calculator-container">
+                <div class="calculator-info">
+                    <h2>Conoce tu estado de salud</h2>
+                    <p>Completa el formulario con tus datos para recibir un análisis personalizado de tu estado de salud junto con recomendaciones específicas.</p>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Análisis de IMC y composición corporal</li>
+                        <li><i class="fas fa-check-circle"></i> Detección de posibles riesgos de salud</li>
+                        <li><i class="fas fa-check-circle"></i> Recomendaciones nutricionales personalizadas</li>
+                        <li><i class="fas fa-check-circle"></i> Plan de ejercicios adaptado a tus necesidades</li>
+                    </ul>
+                    <div class="indicators">
+                        <div class="indicator">
+                            <div class="indicator-header">
+                                <span>Peso bajo</span>
+                                <span>IMC &lt; 18.5</span>
+                            </div>
+                            <div class="indicator-bar">
+                                <div class="indicator-progress" style="width: 20%; background: #3498db;"></div>
+                            </div>
+                        </div>
+                        <div class="indicator">
+                            <div class="indicator-header">
+                                <span>Peso normal</span>
+                                <span>IMC 18.5 - 24.9</span>
+                            </div>
+                            <div class="indicator-bar">
+                                <div class="indicator-progress" style="width: 40%; background: #2ecc71;"></div>
+                            </div>
+                        </div>
+                        <div class="indicator">
+                            <div class="indicator-header">
+                                <span>Sobrepeso</span>
+                                <span>IMC 25 - 29.9</span>
+                            </div>
+                            <div class="indicator-bar">
+                                <div class="indicator-progress" style="width: 60%; background: #f39c12;"></div>
+                            </div>
+                        </div>
+                        <div class="indicator">
+                            <div class="indicator-header">
+                                <span>Obesidad</span>
+                                <span>IMC ≥ 30</span>
+                            </div>
+                            <div class="indicator-bar">
+                                <div class="indicator-progress" style="width: 80%; background: #e74c3c;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="calculator-form">
+                    <h2 class="section-title">Calculadora de Salud</h2>
+                    <form (ngSubmit)="enviarFormulario()" #formCalculadora="ngForm" id="health-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="genero"><i class="fas fa-venus-mars"></i> Género</label>
+                                <select id="genero" name="genero" [(ngModel)]="calculadora.genero" required>
+                                    <option value="">Seleccionar</option>
+                                    <option value="hombre">Hombre</option>
+                                    <option value="mujer">Mujer</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="edad"><i class="fas fa-birthday-cake"></i> Edad</label>
+                                <input type="number" id="edad" name="edad" [(ngModel)]="calculadora.edad" placeholder="Ej: 35" min="1" max="120" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="peso"><i class="fas fa-weight"></i> Peso</label>
+                                <div class="input-unit">
+                                    <input type="number" id="peso" name="peso" [(ngModel)]="calculadora.peso" placeholder="Ej: 70" min="1" max="300" required>
+                                    <span class="unit">kg</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="altura"><i class="fas fa-ruler-vertical"></i> Altura</label>
+                                <div class="input-unit">
+                                    <input type="number" id="altura" name="altura" [(ngModel)]="calculadora.altura" placeholder="Ej: 175" min="50" max="250" required>
+                                    <span class="unit">cm</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="actividad"><i class="fas fa-running"></i> Nivel de actividad física</label>
+                            <select id="actividad" name="nivelActividad" [(ngModel)]="calculadora.nivelActividad" required>
+                                <option value="">Seleccionar</option>
+                                <option value="sedentario">Sedentario (poco o ningún ejercicio)</option>
+                                <option value="ligero">Ligero (ejercicio 1-3 días/semana)</option>
+                                <option value="moderado">Moderado (ejercicio 3-5 días/semana)</option>
+                                <option value="activo">Activo (ejercicio 6-7 días/semana)</option>
+                                <option value="muy_activo">Muy activo (ejercicio intenso diario)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="objetivo"><i class="fas fa-bullseye"></i> Objetivo de salud</label>
+                            <select id="objetivo" name="objetivoSalud" [(ngModel)]="calculadora.objetivoSalud" required>
+                                <option value="">Seleccionar</option>
+                                <option value="perder_peso">Perder peso</option>
+                                <option value="mantener">Mantener peso</option>
+                                <option value="ganar_peso">Ganar peso/masa muscular</option>
+                                <option value="mejorar_salud">Mejorar salud general</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="circunferencia"><i class="fas fa-ruler-combined"></i> Circunferencia de cintura (opcional)</label>
+                            <div class="input-unit">
+                                <input type="number" id="circunferencia" name="circunferenciaCintura" [(ngModel)]="calculadora.circunferenciaCintura" placeholder="Ej: 80" min="50" max="200">
+                                <span class="unit">cm</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="enfermedades"><i class="fas fa-stethoscope"></i> Enfermedad o condición médica principal (opcional)</label>
+                            <select id="enfermedades" name="enfermedades" [(ngModel)]="calculadora.enfermedades">
+                                <option value="">Ninguna / No aplica</option>
+                                <option value="Diabetes">Diabetes</option>
+                                <option value="Hipertensión">Hipertensión</option>
+                                <option value="Asma">Asma</option>
+                                <option value="Colesterol alto">Colesterol alto</option>
+                                <option value="Problemas de tiroides">Problemas de tiroides</option>
+                                <option value="Artritis">Artritis</option>
+                                <option value="Enfermedad cardíaca">Enfermedad cardíaca</option>
+                                <option value="Ansiedad/Depresión">Ansiedad/Depresión</option>
+                                <option value="Otra">Otra (especificar abajo)</option>
+                            </select>
+                        </div>
+
+                        <!-- Campo para otras enfermedades - solo se muestra si selecciona "Otra" -->
+                        <div class="form-group" *ngIf="calculadora.enfermedades === 'Otra'">
+                            <label for="otraEnfermedadTexto"><i class="fas fa-edit"></i> Especificar otra condición</label>
+                            <input type="text" id="otraEnfermedadTexto" name="otraEnfermedadTexto" [(ngModel)]="otraEnfermedadTexto" placeholder="Describe tu condición médica..." class="form-control">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="horasSueno"><i class="fas fa-bed"></i> Horas de sueño por noche</label>
+                            <select id="horasSueno" name="horasSueno" [(ngModel)]="calculadora.horasSueno">
+                                <option value="">Seleccionar</option>
+                                <option value="4">4 horas o menos</option>
+                                <option value="5">5 horas</option>
+                                <option value="6">6 horas</option>
+                                <option value="7">7 horas</option>
+                                <option value="8">8 horas</option>
+                                <option value="9">9 horas</option>
+                                <option value="10">10 horas o más</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn" [disabled]="cargando">
+                            <i class="fas fa-calculator"></i> {{ cargando ? 'Guardando...' : 'Calcular mi salud' }}
+                        </button>
+                    </form>
+                    
+                    <!-- 🔥 MODAL RESULTADOS -->
+                    <div class="modal-backdrop" *ngIf="mostrarModal">
+                    <div class="modal-container">
+                        <h3><i class="fas fa-clipboard-list"></i> Resultados de tu evaluación</h3>
+
+                        <div class="result-grid">
+                        <div class="result-card">
+                            <div class="result-value">{{ resultados.imc }}</div>
+                            <div class="result-label">Índice de Masa Corporal</div>
+                        </div>
+
+                        <div class="result-card">
+                            <div class="result-value">{{ resultados.pesoIdeal }}</div>
+                            <div class="result-label">Peso ideal</div>
+                            <span class="unit">kg</span>
+                        </div>
+
+                        <div class="result-card">
+                            <div class="result-value">{{ resultados.agua }}</div>
+                            <div class="result-label">Agua necesaria</div>
+                            <span class="unit">L/día</span>
+                        </div>
+
+                        <div class="result-card">
+                            <div class="result-value">{{ resultados.calorias }}</div>
+                            <div class="result-label">Calorías diarias</div>
+                            <span class="unit">kcal</span>
+                        </div>
+                        </div>
+
+                        <div class="recommendations">
+                        <h4><i class="fas fa-lightbulb"></i> Recomendaciones personalizadas</h4>
+                        <ul>
+                            <li *ngIf="resultados.imc < 18.5">Sube de peso con dieta rica en proteínas y grasas saludables.</li>
+                            <li *ngIf="resultados.imc >= 18.5 && resultados.imc <= 24.9">Mantén tu dieta equilibrada y actividad física actual.</li>
+                            <li *ngIf="resultados.imc >= 25">Reduce consumo de azúcares y aumenta el ejercicio cardiovascular.</li>
+                            <li>Bebe al menos {{ resultados.agua }}L de agua al día.</li>
+                            <li *ngIf="calculadora.horasSueno && calculadora.horasSueno < 7">⚠️ Intenta dormir al menos 7-8 horas por noche para mejor recuperación.</li>
+                            <li *ngIf="calculadora.horasSueno && calculadora.horasSueno >= 9">Considera si necesitas tantas horas de sueño o si hay factores que afecten tu descanso.</li>
+                            <!-- Recomendaciones específicas por enfermedad -->
+                            <li *ngIf="calculadora.enfermedades && calculadora.enfermedades.toLowerCase().includes('diabetes')">🩺 <strong>Diabetes:</strong> Controla tu glucemia regularmente y sigue una dieta baja en azúcares simples.</li>
+                            <li *ngIf="calculadora.enfermedades && calculadora.enfermedades.toLowerCase().includes('hipertensión')">❤️ <strong>Hipertensión:</strong> Reduce el consumo de sal, evita alimentos procesados y mantén un peso saludable.</li>
+                            <li *ngIf="calculadora.enfermedades && calculadora.enfermedades.toLowerCase().includes('asma')">🫁 <strong>Asma:</strong> Evita ejercicios muy intensos al aire libre en días de alta contaminación.</li>
+                            <li *ngIf="calculadora.enfermedades && calculadora.enfermedades.toLowerCase().includes('colesterol')">🥗 <strong>Colesterol alto:</strong> Consume más fibra, reduce grasas saturadas y aumenta el ejercicio aeróbico.</li>
+                            <li *ngIf="calculadora.enfermedades && calculadora.enfermedades.toLowerCase().includes('tiroides')">🦋 <strong>Tiroides:</strong> Mantén un seguimiento médico regular y una alimentación balanceada en yodo.</li>
+                            <li *ngIf="calculadora.enfermedades && calculadora.enfermedades.toLowerCase().includes('artritis')">🦴 <strong>Artritis:</strong> Practica ejercicios de bajo impacto como natación o yoga.</li>
+                            <li *ngIf="calculadora.enfermedades && calculadora.enfermedades.toLowerCase().includes('cardíaca')">💓 <strong>Enfermedad cardíaca:</strong> Limita la actividad física intensa y consulta con tu cardiólogo antes de ejercitarte.</li>
+                            <li *ngIf="calculadora.enfermedades && calculadora.enfermedades.toLowerCase().includes('ansiedad') || calculadora.enfermedades && calculadora.enfermedades.toLowerCase().includes('depresión')">🧠 <strong>Ansiedad/Depresión:</strong> El ejercicio regular puede ayudar a mejorar tu estado de ánimo. Considera técnicas de relajación.</li>
+                        </ul>
+                        </div>
+
+                        <button class="close-btn" (click)="cerrarModal()">Cerrar</button>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    

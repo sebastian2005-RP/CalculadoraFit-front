@@ -1,0 +1,155 @@
+<div class="modal-overlay">
+    <div class="modal-container">
+        <!-- 🔧 MODAL PARA CREAR/EDITAR USUARIO -->
+        <div class="modal-header">
+            <h2>
+                <i class="fas" [class.fa-user-plus]="!esEdicion" [class.fa-user-edit]="esEdicion"></i> 
+                {{ esEdicion ? 'Editar Usuario' : 'Crear Nuevo Usuario' }}
+            </h2>
+            <button type="button" class="btn-close" (click)="cerrar()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <form (ngSubmit)="guardarUsuario()" #formulario="ngForm" class="modal-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="nombres">Nombres</label>
+                    <input 
+                        type="text" 
+                        id="nombres"
+                        name="nombres"
+                        [(ngModel)]="usuario.nombres" 
+                        required 
+                        #nombres="ngModel"
+                        class="form-control"
+                        placeholder="Ingresa los nombres">
+                    <div *ngIf="nombres.invalid && nombres.touched" class="error">
+                        Los nombres son obligatorios
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="apellidos">Apellidos</label>
+                    <input 
+                        type="text" 
+                        id="apellidos"
+                        name="apellidos"
+                        [(ngModel)]="usuario.apellidos" 
+                        required 
+                        #apellidos="ngModel"
+                        class="form-control"
+                        placeholder="Ingresa los apellidos">
+                    <div *ngIf="apellidos.invalid && apellidos.touched" class="error">
+                        Los apellidos son obligatorios
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input 
+                        type="email" 
+                        id="email"
+                        name="email"
+                        [(ngModel)]="usuario.email" 
+                        required 
+                        email
+                        #email="ngModel"
+                        class="form-control"
+                        placeholder="ejemplo@correo.com">
+                    <div *ngIf="email.invalid && email.touched" class="error">
+                        <span *ngIf="email.errors?.['required']">El email es obligatorio</span>
+                        <span *ngIf="email.errors?.['email']">Ingresa un email válido</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="documento">Documento</label>
+                    <input 
+                        type="text" 
+                        id="documento"
+                        name="documento"
+                        [(ngModel)]="usuario.documento" 
+                        required 
+                        #documento="ngModel"
+                        class="form-control"
+                        placeholder="Número de documento">
+                    <div *ngIf="documento.invalid && documento.touched" class="error">
+                        El documento es obligatorio
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="telefono">Teléfono</label>
+                    <input 
+                        type="text" 
+                        id="telefono"
+                        name="telefono"
+                        [(ngModel)]="usuario.telefono" 
+                        required 
+                        #telefono="ngModel"
+                        class="form-control"
+                        placeholder="Número de teléfono">
+                    <div *ngIf="telefono.invalid && telefono.touched" class="error">
+                        El teléfono es obligatorio
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="rol">Rol</label>
+                    <select 
+                        id="rol"
+                        name="rol"
+                        [(ngModel)]="usuario.rol" 
+                        required 
+                        #rol="ngModel"
+                        class="form-control">
+                        <option value="">Selecciona un rol</option>
+                        <option value="USER">Usuario</option>
+                        <option value="ADMIN">Administrador</option>
+                    </select>
+                    <div *ngIf="rol.invalid && rol.touched" class="error">
+                        Selecciona un rol
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">
+                    Contraseña {{ esEdicion ? '(Dejar vacío para mantener actual)' : '*' }}
+                </label>
+                <input 
+                    type="password" 
+                    id="password"
+                    name="password"
+                    [(ngModel)]="usuario.password" 
+                    [required]="!esEdicion"
+                    minlength="6"
+                    #password="ngModel"
+                    class="form-control"
+                    [placeholder]="esEdicion ? 'Nueva contraseña (opcional)' : 'Mínimo 6 caracteres'">
+                <div *ngIf="password.invalid && password.touched" class="error">
+                    <span *ngIf="password.errors?.['required']">La contraseña es obligatoria</span>
+                    <span *ngIf="password.errors?.['minlength']">Mínimo 6 caracteres</span>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" (click)="cerrar()" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Cancelar
+                </button>
+                <button 
+                    type="submit" 
+                    [disabled]="formulario.invalid || guardando"
+                    class="btn btn-primary">
+                    <i class="fas" [class.fa-save]="!esEdicion" [class.fa-sync-alt]="esEdicion"></i> 
+                    {{ guardando ? 'Guardando...' : (esEdicion ? 'Guardar Cambios' : 'Crear Usuario') }}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

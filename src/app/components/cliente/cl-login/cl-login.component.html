@@ -1,0 +1,53 @@
+<div class="modal-overlay">
+        <!-- Modal Container -->
+        <div class="modal-container">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h2><i class="fas fa-heartbeat"></i> Iniciar sesión</h2>
+                <p>Accede a tu cuenta para gestionar tu salud</p>
+                <div class="health-icon">
+                    <i class="fas fa-stethoscope"></i>
+                </div>
+            </div>
+            
+            <!-- Modal Body -->
+            <div class="modal-body">
+                <form (ngSubmit)="onLogin()">
+                    <div class="form-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" [(ngModel)]="email" name="email" placeholder="Email" required />
+                    </div>
+                    
+                    <div class="form-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" [(ngModel)]="password" name="password" placeholder="Contraseña" required />
+                    </div> 
+                    
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" />
+                            Recordarme
+                        </label>
+                        <a href="#" class="forgot-password">¿Olvidaste tu contraseña?</a>
+                    </div>
+                    
+                    <div class="btn-container">
+                        <button type="submit" class="btn-login">
+                            <i class="fas fa-sign-in-alt"></i> Iniciar sesión
+                        </button>
+                        <button type="button" (click)="onClose()" class="btn-cancel">Cancelar</button>
+                    </div>
+                    
+                    <div *ngIf="error" class="error-message">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>{{ error }}</span>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                ¿No tienes una cuenta? <a (click)="abrirRegistro()">Regístrate ahora</a>
+            </div>
+        </div>
+    </div>

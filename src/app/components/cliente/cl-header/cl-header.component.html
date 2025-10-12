@@ -1,0 +1,55 @@
+<header>
+  <div class="container header-container">
+    <div class="logo">
+      <i class="fas fa-heartbeat"></i>
+      Vita<span>Health</span>
+    </div>
+    <div class="auth-buttons">
+      <!-- 👇 SOLO se muestra si NO está logueado -->
+      <ng-container *ngIf="!usuarioLogueado">
+        <a (click)="abrirRegistro()" class="btn btn-outline">
+          <i class="fas fa-user-plus"></i> Registro
+        </a>
+        <a (click)="abrirLogin()" class="btn btn-solid">
+          <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+        </a>
+      </ng-container>
+
+      <ng-container *ngIf="usuarioLogueado">
+        <div class="usuario-card">
+          <div class="usuario-avatar">
+            {{ nombreCorto.charAt(0).toUpperCase() }}
+          </div>
+          <div class="usuario-texto">
+            <span class="saludo">👋 Hola</span>
+            <span class="nombre">{{ nombreCorto }}</span>
+          </div>
+          <button class="btn-logout" (click)="cerrarSesion()">
+            <i class="fas fa-sign-out-alt"></i>
+          </button>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</header>
+<!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <ul class="nav-menu">
+                <!-- 🏠 Menús para todos los usuarios -->
+                <li><a routerLink="/inicio"><i class="fas fa-home"></i> Inicio</a></li>
+                <li><a routerLink="/calculadora"><i class="fas fa-calculator"></i> Calculadora Salud</a></li>
+                <li><a routerLink="/dietas"><i class="fas fa-utensils"></i> Dietas</a></li>
+                <li><a routerLink="/ejercicios"><i class="fas fa-running"></i> Ejercicios</a></li>
+                <li><a routerLink="/blog"><i class="fas fa-blog"></i> Blog</a></li>
+                <li><a routerLink="/contacto"><i class="fas fa-phone-alt"></i> Contacto</a></li>
+                
+                <!-- 👑 Menú SOLO para ADMIN -->
+                <li *ngIf="authService.isAdmin()">
+                  <a routerLink="/admin/dashboard" class="admin-link">
+                    <i class="fas fa-cogs"></i> Panel Admin
+                  </a>
+                </li>
+            </ul>
+        </div>
+    </nav>

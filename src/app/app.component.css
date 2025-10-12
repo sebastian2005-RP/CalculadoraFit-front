@@ -1,0 +1,14 @@
+/* 🎨 Estilos globales para la aplicación */
+
+/* 👑 Cuando estamos en rutas admin, remover márgenes y padding */
+:host {
+  display: block;
+}
+
+/* Asegurar que el layout admin ocupe toda la pantalla */
+.admin-layout {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  overflow: hidden;
+}

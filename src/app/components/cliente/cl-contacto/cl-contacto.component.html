@@ -1,0 +1,128 @@
+ <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <!--<h2 class="section-title">Contáctanos</h2>-->
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h2>¿Necesitas ayuda?</h2>
+                    <p>Estamos aquí para responder cualquier pregunta que tengas sobre nuestros servicios de salud. Contáctanos y te responderemos lo antes posible.</p>
+                    
+                    <ul class="contact-details">
+                        <li>
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Dirección</h4>
+                                <p>Av. de la Salud 123, Madrid, España</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Teléfono</h4>
+                                <p>+34 912 345 678</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Email</h4>
+                                <p>info@saludplus.com</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Horario de Atención</h4>
+                                <p>Lunes a Viernes: 9:00 - 18:00</p>
+                                <p>Sábados: 10:00 - 14:00</p>
+                            </div>
+                        </li>
+                    </ul>
+                    
+                    <div class="social-media">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form (ngSubmit)="enviarFormulario()" #formContacto="ngForm">
+                        <div class="form-group">
+                            <label for="nombre">Nombre completo</label>
+                            <input type="text" id="nombre" [(ngModel)]="contacto.nombreCompleto"  name="nombreCompleto" placeholder="Tu nombre" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" [(ngModel)]="contacto.email" name="email" placeholder="tu@email.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="telefono">Teléfono (opcional)</label>
+                            <input type="tel" id="telefono" [(ngModel)]="contacto.telefono"    name="telefono" placeholder="+34 123 456 789">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="asunto">Asunto</label>
+                            <select id="asunto" [(ngModel)]="contacto.asunto" name="asunto" required>
+                                <option value="">Selecciona un asunto</option>
+                                <option value="consulta">Consulta general</option>
+                                <option value="tecnico">Problema técnico</option>
+                                <option value="cita">Solicitar cita</option>
+                                <option value="emergencia">Emergencia médica</option>
+                                <option value="otros">Otros</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="mensaje">Mensaje</label>
+                            <textarea id="mensaje" [(ngModel)]="contacto.mensaje" name="mensaje" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-btn" [disabled]="cargando">
+                            {{ cargando ? 'Enviando...' : 'Enviar mensaje' }}
+                        </button>
+
+                        <p *ngIf="enviado" class="success-message">✅ Tu mensaje fue enviado correctamente.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3037.4753179975636!2d-3.703790384603995!3d40.41677547936467!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd42287e23931ee7%3A0x2e4ef2e90e138e42!2sPuerta%20del%20Sol!5e0!3m2!1ses!2ses!4v1643037712363!5m2!1ses!2ses" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title">Preguntas Frecuentes</h2>
+            <div class="faq-container">
+                <div class="faq-item" *ngFor="let faq of faqs; let i = index" [class.active]="faq.activa">
+                    <div class="faq-question" (click)="toggleFaq(i)">
+                        {{ faq.pregunta }}
+                        <i class="fas" [ngClass]="faq.activa ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+                    </div>
+                    <div class="faq-answer" *ngIf="faq.activa">
+                        {{ faq.respuesta }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>

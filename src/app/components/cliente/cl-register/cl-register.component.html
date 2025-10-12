@@ -1,0 +1,75 @@
+ <!-- Modal Overlay -->
+    <div class="modal-overlay">
+        <!-- Modal Container -->
+        <div class="modal-container">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h2><i class="fas fa-user-plus"></i> Crear cuenta</h2>
+                <p>Regístrate para acceder a todos nuestros servicios de salud</p>
+                <div class="health-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+            </div>
+            
+            <!-- Modal Body -->
+            <div class="modal-body">
+                <form #formulario="ngForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <i class="fas fa-user"></i>
+                            <input [(ngModel)]="usuario.nombres" type="text" placeholder="Nombres" name="nombres" required />
+                        </div>
+                        
+                        <div class="form-group">
+                            <i class="fas fa-users"></i>
+                            <input [(ngModel)]="usuario.apellidos" type="text" placeholder="Apellidos" name="apellidos" required />
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <i class="fas fa-envelope"></i>
+                        <input [(ngModel)]="usuario.email" type="email" placeholder="Email" name="email" required />
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <i class="fas fa-id-card"></i>
+                            <input [(ngModel)]="usuario.documento" type="text" placeholder="Documento" name="documento" required />
+                        </div>
+                        
+                        <div class="form-group">
+                            <i class="fas fa-phone"></i>
+                            <input [(ngModel)]="usuario.telefono" type="tel" placeholder="Teléfono" name="telefono" required />
+                        </div>
+
+                    </div>
+                    
+                    <div class="form-group">
+                        <i class="fas fa-lock"></i>
+                        <input [(ngModel)]="usuario.password" type="password" placeholder="Contraseña" name="password" required />
+                        <p class="password-info">Mínimo 8 caracteres, incluyendo mayúsculas, minúsculas y números</p>
+                    </div>
+
+                    <div *ngIf="error" class="error-message">{{ error }}</div>
+                    <div *ngIf="success" class="success-message">{{ success }}</div>
+
+                    <div class="btn-container">
+                        <button (click)="registrar()" type="button" class="btn-register">
+                            <i class="fas fa-user-plus"></i> Crear cuenta
+                        </button>
+                        <button (click)="cerrar()" type="button" class="btn-cancel">Cancelar</button>
+                    </div>
+                    
+                    <!--<div class="error-message">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>Las contraseñas no coinciden</span>
+                    </div>-->
+                </form>
+            </div>
+            
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                ¿Ya tienes una cuenta? <a (click)="abrirLogin()">Inicia sesión</a>
+            </div>
+        </div>
+    </div>

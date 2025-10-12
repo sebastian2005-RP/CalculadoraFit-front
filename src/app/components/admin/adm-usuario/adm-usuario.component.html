@@ -1,0 +1,176 @@
+<!-- Main Content -->
+        <main class="admin-main">
+            <!-- Header -->
+            <header class="admin-header">
+                <div class="header-title">
+                    <h1>Gestión de Usuarios</h1>
+                    <p>Administra y gestiona los usuarios del sistema</p>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input 
+                            type="text" 
+                            placeholder="Buscar usuarios..."
+                            [(ngModel)]="terminoBusqueda"
+                            (input)="filtrarUsuarios()">
+                    </div>
+                    <button class="btn btn-primary" (click)="abrirModalCrearUsuario()">
+                        <i class="fas fa-plus"></i>
+                        Nuevo Usuario
+                    </button>
+                </div>
+            </header>
+            
+            <!-- Content -->
+            <div class="admin-content">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <!-- Total de Usuarios -->
+                    <div class="stat-card">
+                        <div class="stat-icon total">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>{{ totalUsuarios }}</h3>
+                            <p>Total Usuarios</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Usuarios Administradores -->
+                    <div class="stat-card">
+                        <div class="stat-icon admin">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>{{ usuariosAdmin }}</h3>
+                            <p>Administradores</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Usuarios Normales -->
+                    <div class="stat-card">
+                        <div class="stat-icon user">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>{{ usuariosNormales }}</h3>
+                            <p>Usuarios Normales</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Nuevos este mes -->
+                    <div class="stat-card">
+                        <div class="stat-icon new">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>{{ nuevosEsteMes }}</h3>
+                            <p>Nuevos este mes</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Users Table -->
+                <section class="users-section">
+                    <div class="section-header">
+                        <h2>Lista de Usuarios</h2>
+                        <div class="section-actions">
+                            <button class="btn btn-outline">
+                                <i class="fas fa-download"></i>
+                                Exportar
+                            </button>
+                            <button class="btn btn-outline">
+                                <i class="fas fa-filter"></i>
+                                Filtrar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <!-- 🔄 Loading state -->
+                        <div *ngIf="cargando" class="loading-state">
+                            <div class="spinner"></div>
+                            <p>Cargando usuarios...</p>
+                        </div>
+
+                        <!-- 📋 Tabla de usuarios -->
+                        <table class="users-table" *ngIf="!cargando">
+                            <thead>
+                                <tr>
+                                    <th>Usuario</th>
+                                    <th>Email</th>
+                                    <th>Teléfono</th>
+                                    <th>Documento</th>
+                                    <th>Rol</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- 🚫 Sin resultados -->
+                                <tr *ngIf="usuariosFiltrados.length === 0 && !cargando">
+                                    <td colspan="6" class="no-results">
+                                        <i class="fas fa-users"></i>
+                                        <p>No se encontraron usuarios</p>
+                                    </td>
+                                </tr>
+
+                                <!-- 👥 Lista de usuarios -->
+                                <tr *ngFor="let usuario of usuariosPaginados">
+                                    <td>
+                                        <div class="user-info">
+                                            <div class="user-avatar">
+                                                {{ (usuario.nombres.charAt(0) + usuario.apellidos.charAt(0)).toUpperCase() }}
+                                            </div>
+                                            <div class="user-details">
+                                                <h4>{{ usuario.nombres }} {{ usuario.apellidos }}</h4>
+                                                <p>{{ usuario.rol === 'ADMIN' ? 'Administrador' : 'Usuario' }}</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>{{ usuario.email }}</td>
+                                    <td>{{ usuario.telefono }}</td>
+                                    <td>{{ usuario.documento }}</td>
+                                    <td>
+                                        <span class="status-badge" [ngClass]="obtenerClaseRol(usuario.rol || 'USER')">
+                                            {{ usuario.rol === 'ADMIN' ? 'Admin' : 'Usuario' }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button 
+                                                class="btn-icon btn-edit" 
+                                                title="Editar"
+                                                [disabled]="!usuario.id"
+                                                (click)="editarUsuario(usuario)">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button 
+                                                class="btn-icon btn-delete" 
+                                                title="Eliminar"
+                                                [disabled]="!usuario.id"
+                                                (click)="usuario.id && eliminarUsuario(usuario.id)">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Angular Material Paginator -->
+                    <mat-paginator 
+                        #paginator
+                        [length]="usuariosFiltrados.length"
+                        [pageSize]="elementosPorPagina"
+                        [pageSizeOptions]="opcionesPaginas"
+                        [pageIndex]="paginaActual"
+                        (page)="onPaginaChange($event)"
+                        showFirstLastButtons="true"
+                        class="custom-paginator">
+                    </mat-paginator>
+                </section>
+            </div>
+        </main>

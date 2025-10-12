@@ -1,0 +1,102 @@
+<!-- 👑 LAYOUT DE ADMINISTRACIÓN COMPLETO -->
+<div class="admin-wrapper">
+  
+  <!-- 📱 SIDEBAR DE NAVEGACIÓN -->
+  <aside class="admin-sidebar" [class.collapsed]="sidebarCollapsed">
+    <!-- Logo/Header del Admin -->
+    <div class="sidebar-header">
+      <div class="admin-logo">
+        <i class="fas fa-shield-alt"></i>
+        <span *ngIf="!sidebarCollapsed">VitaHealth</span>
+      </div>
+      <span class="admin-badge" *ngIf="!sidebarCollapsed">ADMIN</span>
+    </div>
+
+    <!-- Perfil del Admin -->
+    <div class="admin-profile" *ngIf="!sidebarCollapsed">
+      <div class="profile-avatar">
+        {{ (usuarioAdmin?.nombres || 'A').charAt(0).toUpperCase() }}
+      </div>
+      <div class="profile-info">
+        <h4>{{ usuarioAdmin?.nombres || 'Administrador' }}</h4>
+        <p>{{ usuarioAdmin?.email }}</p>
+      </div>
+    </div>
+
+    <!-- Navegación del Admin -->
+    <nav class="sidebar-nav">
+      <ul>
+        <li>
+          <a routerLink="/admin/dashboard" routerLinkActive="active">
+            <i class="fas fa-tachometer-alt"></i>
+            <span *ngIf="!sidebarCollapsed">Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/admin/usuarios" routerLinkActive="active">
+            <i class="fas fa-users"></i>
+            <span *ngIf="!sidebarCollapsed">Usuarios</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/admin/resultados" routerLinkActive="active">
+            <i class="fas fa-heartbeat"></i>
+            <span *ngIf="!sidebarCollapsed">Resultados Salud</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/admin/mensajes" routerLinkActive="active">
+            <i class="fas fa-envelope"></i>
+            <span *ngIf="!sidebarCollapsed">Mensajes</span>
+          </a>
+        </li>
+        <!--<li>
+          <a routerLink="/admin/configuracion" routerLinkActive="active">
+            <i class="fas fa-cogs"></i>
+            <span *ngIf="!sidebarCollapsed">Configuración</span>
+          </a>
+        </li>-->
+      </ul>
+    </nav>
+
+    <!-- Botones de Acción -->
+    <div class="sidebar-actions">
+      <button class="btn-action" (click)="volverAlSitio()" title="Volver al Sitio">
+        <i class="fas fa-globe"></i>
+        <span *ngIf="!sidebarCollapsed">Sitio Web</span>
+      </button>
+      <button class="btn-action logout" (click)="logout()" title="Cerrar Sesión">
+        <i class="fas fa-sign-out-alt"></i>
+        <span *ngIf="!sidebarCollapsed">Salir</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- 📄 CONTENIDO PRINCIPAL -->
+  <main class="admin-main" [class.expanded]="sidebarCollapsed">
+    
+    <!-- Topbar -->
+    <header class="admin-topbar">
+      <button class="sidebar-toggle" (click)="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+      </button>
+      
+      <h1 class="page-title">Panel de Administración</h1>
+      
+      <div class="topbar-actions">
+        <div class="admin-user">
+          <span>{{ usuarioAdmin?.nombres || 'Admin' }}</span>
+          <div class="user-avatar">
+            {{ (usuarioAdmin?.nombres || 'A').charAt(0).toUpperCase() }}
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido que se inyecta según la ruta -->
+    <div class="admin-content">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+
+</div>
