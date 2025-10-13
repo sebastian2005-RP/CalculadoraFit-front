@@ -1,0 +1,496 @@
+:root {
+    --primary: #2b8a6b;
+    --primary-dark: #247a5a;
+    --secondary: #3498db;
+    --accent: #e67e22;
+    --success: #27ae60;
+    --warning: #f39c12;
+    --danger: #e74c3c;
+    --dark: #2c3e50;
+    --light: #f8f9fa;
+    --gray: #6c757d;
+    --gray-light: #e9ecef;
+    --border: #dee2e6;
+}
+
+/* Filtros Mejorados */
+.filters-section {
+    background: #cfcfcf;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    margin-bottom: 30px;
+    border: 1px solid var(--border);
+}
+
+.filters-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr auto;
+    gap: 20px;
+    align-items: end;
+}
+
+.search-box {
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 14px 20px 14px 50px;
+    border: 2px solid var(--gray-light);
+    border-radius: 12px;
+    font-size: 15px;
+    background: var(--light);
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(43, 138, 107, 0.1);
+}
+
+.search-box i {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gray);
+    font-size: 16px;
+}
+
+.filter-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 14px;
+}
+
+.filter-group select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 2px solid var(--gray-light);
+    border-radius: 12px;
+    font-size: 15px;
+    background: var(--light);
+    transition: all 0.3s ease;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.filter-group select:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(43, 138, 107, 0.1);
+}
+
+.btn {
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    height: fit-content;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(43, 138, 107, 0.3);
+}
+
+.btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(43, 138, 107, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Contenedor de Resultados Mejorado */
+.results-container {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.results-grid {
+    padding: 0;
+}
+
+/* Estados de carga y sin resultados */
+.loading-placeholder, .no-results {
+    padding: 60px 40px;
+    text-align: center;
+    color: var(--gray);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.loading-placeholder {
+    background: linear-gradient(90deg, var(--light) 25%, var(--gray-light) 50%, var(--light) 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+.no-results {
+    background: var(--light);
+    border-radius: 12px;
+    margin: 20px;
+}
+
+/* Tarjetas de Resultados Mejoradas */
+.result-card {
+    background: white;
+    border-radius: 0;
+    box-shadow: none;
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s ease;
+    padding: 0;
+    margin: 0;
+}
+
+.result-card:hover {
+    background: var(--light);
+    transform: none;
+}
+
+.result-card:last-child {
+    border-bottom: none;
+}
+
+.result-header {
+    background: #cfcfcf;
+    color: var(--dark);
+    padding: 25px 30px 0;
+    position: relative;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.user-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 20px;
+    color: white;
+    box-shadow: 0 4px 12px rgba(43, 138, 107, 0.2);
+}
+
+.user-details h4 {
+    margin: 0 0 6px 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.user-details p {
+    margin: 0;
+    color: var(--gray);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.result-date {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    background: var(--light);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gray);
+    border: 1px solid var(--border);
+}
+
+/* Indicadores de Salud Mejorados */
+.health-indicators {
+    background: #cfcfcf;
+    padding: 20px 30px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.health-metric {
+    background: var(--light);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    transition: all 0.3s ease;
+}
+
+.health-metric:hover {
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(43, 138, 107, 0.1);
+}
+
+.metric-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.metric-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: white;
+    flex-shrink: 0;
+}
+
+.metric-icon.imc { background: var(--primary); }
+.metric-icon.peso { background: var(--secondary); }
+.metric-icon.agua { background: var(--accent); }
+.metric-icon.calorias { background: var(--success); }
+
+.metric-info span {
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 14px;
+}
+
+.metric-value {
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--dark);
+    margin-bottom: 6px;
+}
+
+.metric-status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-optimal { 
+    background: rgba(39, 174, 96, 0.1); 
+    color: var(--success);
+    border: 1px solid rgba(39, 174, 96, 0.2);
+}
+
+.status-warning { 
+    background: rgba(243, 156, 18, 0.1); 
+    color: var(--warning);
+    border: 1px solid rgba(243, 156, 18, 0.2);
+}
+
+.status-danger { 
+    background: rgba(231, 76, 60, 0.1); 
+    color: var(--danger);
+    border: 1px solid rgba(231, 76, 60, 0.2);
+}
+
+/* Acciones Mejoradas */
+.result-actions {
+    padding: 20px 30px;
+    background: #cfcfcf;
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    border-top: 1px solid var(--border);
+}
+
+.btn-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    font-size: 16px;
+    background: white;
+}
+
+.btn-view { 
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-view:hover { 
+    background: var(--primary);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-download { 
+    color: var(--secondary);
+    border-color: var(--secondary);
+}
+
+.btn-download:hover { 
+    background: var(--secondary);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-delete { 
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+.btn-delete:hover { 
+    background: var(--danger);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Paginación Mejorada */
+.pagination {
+    padding: 25px 30px;
+    background: var(--light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+}
+
+.pagination button {
+    padding: 12px 24px;
+    border: 2px solid var(--border);
+    background: white;
+    border-radius: 10px;
+    font-weight: 600;
+    color: var(--dark);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.pagination button:hover:not(:disabled) {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-1px);
+}
+
+.pagination button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.pagination span {
+    font-weight: 600;
+    color: var(--dark);
+}
+
+/* Vista de Detalles Mejorada */
+.detail-view {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+    padding: 30px;
+    margin-top: 30px;
+    border: 1px solid var(--border);
+}
+
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--light);
+}
+
+.detail-header h3 {
+    font-size: 24px;
+    color: var(--dark);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--border);
+    color: var(--gray);
+    padding: 12px 20px;
+}
+
+.btn-outline:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--light);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .filters-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+    
+    .health-indicators {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .filters-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .health-indicators {
+        grid-template-columns: 1fr;
+    }
+    
+    .user-info {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .result-date {
+        position: static;
+        margin-top: 10px;
+        display: inline-block;
+    }
+    
+    .result-actions {
+        justify-content: center;
+    }
+    
+    .pagination {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}
