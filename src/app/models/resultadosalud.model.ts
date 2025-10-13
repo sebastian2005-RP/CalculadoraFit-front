@@ -9,5 +9,5 @@ export interface ResultadoSalud {
   diagnostico: string; // diagnóstico basado en IMC
   recomendaciones: string; // recomendaciones de salud
   fechaRegistro?: string; // fecha de registro (lo asigna el backend)
-  usuario: { id: number }; // solo ID del usuario (como funciona en Postman)
+  usuario: Usuario | { id: number }; // puede ser Usuario completo o solo ID
 }

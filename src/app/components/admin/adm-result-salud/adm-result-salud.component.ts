@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { ResultadosaludService } from '../../../services/resultadosalud.service';
 import { ResultadoSalud } from '../../../models/resultadosalud.model';
+import { AdmResultDetailComponent } from '../adm-result-detail/adm-result-detail.component';
 
 @Component({
   selector: 'app-adm-result-salud',
@@ -28,7 +30,10 @@ export class AdmResultSaludComponent implements OnInit {
   cargando: boolean = false;
   error: string | null = null;
 
-  constructor(private resultadosService: ResultadosaludService) { }
+  constructor(
+    private resultadosService: ResultadosaludService,
+    private dialog: MatDialog
+  ) { }
 
   ngOnInit(): void {
     this.listarTodos();
@@ -137,10 +142,26 @@ export class AdmResultSaludComponent implements OnInit {
     this.paginaActual = p;
   }
 
-  // Seleccionar resultado para ver detalle (por ahora solo guarda localmente)
+  // Abrir modal de detalles
   verDetalles(r: ResultadoSalud) {
     this.resultadoSeleccionado = r;
-    // Si en el futuro quieres un modal, aquí abrirías MatDialog
+    
+    const dialogRef = this.dialog.open(AdmResultDetailComponent, {
+      width: '95vw',
+      maxWidth: '900px',
+      height: 'auto',
+      maxHeight: '90vh',
+      data: r,
+      panelClass: 'modal-panel',
+      disableClose: false,
+      autoFocus: false,
+      restoreFocus: true
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      console.log('Modal cerrado');
+      this.resultadoSeleccionado = null;
+    });
   }
 
   cerrarDetalles() {

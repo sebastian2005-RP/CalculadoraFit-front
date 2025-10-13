@@ -11,4 +11,11 @@ export interface Usuario {
   fechaRegistroSegura?: Date | string; // 📅 Campo REAL con fechas de BD
   admin?: boolean;
   user?: boolean;
+  
+  // Campos adicionales para el perfil de salud
+  fechaNacimiento?: Date | string;
+  peso?: number;
+  altura?: number;
+  sexo?: string;
+  actividad?: string;
 }

@@ -24,6 +24,8 @@ import { AdminLayoutComponent } from './components/admin/admin-layout/admin-layo
 import { AdmUsuarioComponent } from './components/admin/adm-usuario/adm-usuario.component';
 import { AdmResultSaludComponent } from './components/admin/adm-result-salud/adm-result-salud.component';
 import { AdmModalUsuarioComponent } from './components/admin/adm-modal-usuario/adm-modal-usuario.component';
+import { AdmResultDetailComponent } from './components/admin/adm-result-detail/adm-result-detail.component';
+import { AdmMensajesComponent } from './components/admin/adm-mensajes/adm-mensajes.component';
 
 
 @NgModule({
@@ -43,7 +45,9 @@ import { AdmModalUsuarioComponent } from './components/admin/adm-modal-usuario/a
     AdminLayoutComponent,
     AdmUsuarioComponent,
     AdmResultSaludComponent,
-    AdmModalUsuarioComponent
+    AdmModalUsuarioComponent,
+    AdmResultDetailComponent,
+    AdmMensajesComponent
   ],
   imports: [
     BrowserModule,

@@ -1,0 +1,144 @@
+<div class="modal-container">
+  <div class="modal-content">
+    <div class="modal-header">
+      <div class="header-content">
+        <div class="avatar">
+          <i class="fas fa-user-md"></i>
+        </div>
+        <div class="user-info">
+          <h2>{{ nombreCompleto() }}</h2>
+          <p class="email">{{ obtenerEmail() }}</p>
+          <span class="fecha">Registro: {{ formatearFecha(data.fechaRegistro) }}</span>
+        </div>
+      </div>
+      <button class="close-btn" (click)="cerrar()" type="button">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <!-- Métricas de Salud -->
+      <div class="metrics-section">
+        <h3><i class="fas fa-chart-line"></i> Resultados de Salud</h3>
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-header">
+              <i class="fas fa-weight metric-icon"></i>
+              <span class="metric-label">Índice de Masa Corporal</span>
+            </div>
+            <div class="metric-content">
+              <span class="metric-value">{{ data.imc || 'N/A' }}</span>
+              <span class="metric-status" [class]="obtenerEstadoIMC().clase">
+                {{ obtenerEstadoIMC().estado }}
+              </span>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-header">
+              <i class="fas fa-balance-scale metric-icon"></i>
+              <span class="metric-label">Peso Ideal</span>
+            </div>
+            <div class="metric-content">
+              <span class="metric-value">{{ data.pesoIdeal || 'N/A' }}</span>
+              <span class="metric-unit">kg</span>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-header">
+              <i class="fas fa-fire metric-icon"></i>
+              <span class="metric-label">Calorías Diarias</span>
+            </div>
+            <div class="metric-content">
+              <span class="metric-value">{{ data.caloriasDiarias || 'N/A' }}</span>
+              <span class="metric-unit">kcal</span>
+            </div>
+          </div>
+
+          <div class="metric-card">
+            <div class="metric-header">
+              <i class="fas fa-tint metric-icon"></i>
+              <span class="metric-label">Consumo de Agua</span>
+            </div>
+            <div class="metric-content">
+              <span class="metric-value">{{ data.litrosAgua || 'N/A' }}</span>
+              <span class="metric-unit">litros</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Evaluación Médica -->
+      <div class="evaluation-section">
+        <div class="diagnosis-card" *ngIf="data.diagnostico">
+          <h4><i class="fas fa-stethoscope"></i> Diagnóstico Médico</h4>
+          <div class="content-box diagnosis">
+            <p>{{ data.diagnostico }}</p>
+          </div>
+        </div>
+
+        <div class="recommendations-card" *ngIf="data.recomendaciones">
+          <h4><i class="fas fa-lightbulb"></i> Recomendaciones</h4>
+          <div class="content-box recommendations">
+            <p>{{ data.recomendaciones }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Datos del Paciente -->
+      <div class="patient-section" *ngIf="data.usuario">
+        <h3><i class="fas fa-user"></i> Información del Paciente</h3>
+        <div class="patient-grid">
+          <div class="patient-item" *ngIf="obtenerNombres()">
+            <span class="item-label">Nombres</span>
+            <span class="item-value">{{ obtenerNombres() }}</span>
+          </div>
+          <div class="patient-item" *ngIf="obtenerApellidos()">
+            <span class="item-label">Apellidos</span>
+            <span class="item-value">{{ obtenerApellidos() }}</span>
+          </div>
+          <div class="patient-item" *ngIf="obtenerEmailUsuario()">
+            <span class="item-label">Correo Electrónico</span>
+            <span class="item-value">{{ obtenerEmailUsuario() }}</span>
+          </div>
+          <div class="patient-item" *ngIf="obtenerFechaNacimiento()">
+            <span class="item-label">Fecha de Nacimiento</span>
+            <span class="item-value">{{ formatearFecha(obtenerFechaNacimiento()) }}</span>
+          </div>
+          <div class="patient-item" *ngIf="obtenerPeso() !== null">
+            <span class="item-label">Peso Actual</span>
+            <span class="item-value">{{ obtenerPeso() }} kg</span>
+          </div>
+          <div class="patient-item" *ngIf="obtenerAltura() !== null">
+            <span class="item-label">Altura</span>
+            <span class="item-value">{{ obtenerAltura() }} cm</span>
+          </div>
+          <div class="patient-item" *ngIf="obtenerSexo()">
+            <span class="item-label">Sexo</span>
+            <span class="item-value">{{ obtenerSexo() }}</span>
+          </div>
+          <div class="patient-item" *ngIf="obtenerActividad()">
+            <span class="item-label">Nivel de Actividad</span>
+            <span class="item-value">{{ obtenerActividad() }}</span>
+          </div>
+          <div class="patient-item">
+            <span class="item-label">ID de Usuario</span>
+            <span class="item-value">{{ obtenerIdUsuario() }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-download" (click)="descargar()" type="button">
+        <i class="fas fa-download"></i>
+        <span>Descargar Reporte</span>
+      </button>
+      <button class="btn-close" (click)="cerrar()" type="button">
+        <i class="fas fa-times"></i>
+        <span>Cerrar</span>
+      </button>
+    </div>
+  </div>
+</div>

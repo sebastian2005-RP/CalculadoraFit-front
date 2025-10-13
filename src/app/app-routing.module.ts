@@ -12,7 +12,7 @@ import { AdminLayoutComponent } from './components/admin/admin-layout/admin-layo
 import { RoleGuard } from './guards/role.guard';
 import { AdmUsuarioComponent } from './components/admin/adm-usuario/adm-usuario.component';
 import { AdmResultSaludComponent } from './components/admin/adm-result-salud/adm-result-salud.component';
-
+import { AdmMensajesComponent } from './components/admin/adm-mensajes/adm-mensajes.component';
 const routes: Routes = [
   // 🏠 Rutas públicas / usuario normal (CON header y footer normales)
   { path: 'cl-body', component: ClBodyComponent },
@@ -43,8 +43,8 @@ const routes: Routes = [
       { path: 'dashboard', component: AdmMenuComponent },
       { path: 'usuarios', component: AdmUsuarioComponent }, // TODO: crear componente específico
       { path: 'resultados', component: AdmResultSaludComponent }, // TODO: crear componente específico
-      { path: 'mensajes', component: AdmMenuComponent }, // TODO: crear componente específico
-      { path: 'configuracion', component: AdmMenuComponent }, // TODO: crear componente específico
+      { path: 'mensajes', component: AdmMensajesComponent }, // TODO: crear componente específico
+      // { path: 'configuracion', component: AdmMenuComponent }, // TODO: crear componente específico
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
     ]
   },

@@ -8,41 +8,127 @@ import { ResultadoSalud } from '../../../models/resultadosalud.model';
   styleUrls: ['./adm-result-detail.component.css']
 })
 export class AdmResultDetailComponent {
-  data: ResultadoSalud;
 
   constructor(
     public dialogRef: MatDialogRef<AdmResultDetailComponent>,
-    @Inject(MAT_DIALOG_DATA) private injectedData: ResultadoSalud
-  ) {
-    this.data = injectedData;
-  }
+    @Inject(MAT_DIALOG_DATA) public data: ResultadoSalud
+  ) {}
 
   cerrar() {
     this.dialogRef.close();
   }
 
   formatearFecha(fecha?: string) {
-    if (!fecha) return '';
+    if (!fecha) return 'Sin fecha';
     const d = new Date(fecha);
     if (isNaN(d.getTime())) return fecha;
-    return d.toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' });
+    return d.toLocaleString('es-ES', { 
+      day: '2-digit', 
+      month: 'short', 
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
   }
 
   nombreCompleto(): string {
-    const u: any = (this.data && (this.data as any).usuario) || null;
-    if (!u) return `Usuario #${(this.data as any)?.usuario?.id || 'N/A'}`;
-    const parts: string[] = [];
-    if (u.nombres) parts.push(u.nombres);
-    if (u.apellidos) parts.push(u.apellidos);
-    const full = parts.join(' ').trim();
-    return full || `Usuario #${u.id || 'N/A'}`;
+    const u: any = this.data?.usuario;
+    if (!u) return 'Usuario Desconocido';
+    
+    // Si es un usuario completo
+    if (u.nombres || u.apellidos) {
+      const partes: string[] = [];
+      if (u.nombres) partes.push(u.nombres);
+      if (u.apellidos) partes.push(u.apellidos);
+      const completo = partes.join(' ').trim();
+      return completo || `Usuario #${u.id || 'N/A'}`;
+    }
+    
+    // Si solo tenemos el ID
+    return `Usuario #${u.id || 'N/A'}`;
   }
 
   obtenerEmail(): string {
-    const u: any = (this.data && (this.data as any).usuario) || null;
-    if (!u) return 'ID: N/A';
-    if (u.email && u.email.toString().trim().length > 0) return u.email.toString();
-    return 'ID: ' + (u.id || 'N/A');
+    const u: any = this.data?.usuario;
+    if (!u) return 'Email no disponible';
+    
+    // Si es un usuario completo con email
+    if (u.email && u.email.toString().trim().length > 0) {
+      return u.email.toString();
+    }
+    
+    // Si solo tenemos el ID
+    return `ID: ${u.id || 'N/A'}`;
   }
 
+  obtenerEstadoIMC(): { estado: string, clase: string } {
+    const imc = this.data?.imc || 0;
+    if (imc < 18.5) return { estado: 'Bajo peso', clase: 'bajo' };
+    if (imc >= 18.5 && imc < 25) return { estado: 'Normal', clase: 'normal' };
+    if (imc >= 25 && imc < 30) return { estado: 'Sobrepeso', clase: 'sobrepeso' };
+    return { estado: 'Obesidad', clase: 'obesidad' };
+  }
+
+  descargar() {
+    try {
+      const contenido = JSON.stringify(this.data, null, 2);
+      const blob = new Blob([contenido], { type: 'application/json;charset=utf-8' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `resultado_${this.data.id || 'sin-id'}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error('Error descargando:', err);
+    }
+  }
+
+  // Métodos auxiliares para obtener datos del usuario
+  obtenerNombres(): string {
+    const u: any = this.data?.usuario;
+    return u?.nombres || '';
+  }
+
+  obtenerApellidos(): string {
+    const u: any = this.data?.usuario;
+    return u?.apellidos || '';
+  }
+
+  obtenerEmailUsuario(): string {
+    const u: any = this.data?.usuario;
+    return u?.email || '';
+  }
+
+  obtenerFechaNacimiento(): string {
+    const u: any = this.data?.usuario;
+    return u?.fechaNacimiento || '';
+  }
+
+  obtenerPeso(): number | null {
+    const u: any = this.data?.usuario;
+    return u?.peso !== undefined && u?.peso !== null ? u.peso : null;
+  }
+
+  obtenerAltura(): number | null {
+    const u: any = this.data?.usuario;
+    return u?.altura !== undefined && u?.altura !== null ? u.altura : null;
+  }
+
+  obtenerSexo(): string {
+    const u: any = this.data?.usuario;
+    return u?.sexo || '';
+  }
+
+  obtenerActividad(): string {
+    const u: any = this.data?.usuario;
+    return u?.actividad || '';
+  }
+
+  obtenerIdUsuario(): string {
+    const u: any = this.data?.usuario;
+    return u?.id?.toString() || 'N/A';
+  }
 }
