@@ -7,6 +7,8 @@ import { ClCalculadoraComponent } from './components/cliente/cl-calculadora/cl-c
 import { ClEjerciciosComponent } from './components/cliente/cl-ejercicios/cl-ejercicios.component';
 import { ClDietasComponent } from './components/cliente/cl-dietas/cl-dietas.component';
 import { ClLoginComponent } from './components/cliente/cl-login/cl-login.component';
+import { ClHistorialComponent } from './components/cliente/cl-historial/cl-historial.component';
+import { ClConfiguracionComponent } from './components/cliente/cl-configuracion/cl-configuracion.component';
 import { AdmMenuComponent } from './components/admin/adm-menu/adm-menu.component';
 import { AdminLayoutComponent } from './components/admin/admin-layout/admin-layout.component';
 import { RoleGuard } from './guards/role.guard';
@@ -22,6 +24,8 @@ const routes: Routes = [
   { path: 'cl-ejercicios', component: ClEjerciciosComponent },
   { path: 'cl-dietas', component: ClDietasComponent },
   { path: 'cl-login', component: ClLoginComponent },
+  { path: 'cl-historial', component: ClHistorialComponent },
+  { path: 'cl-configuracion', component: ClConfiguracionComponent },
   
   // 🔄 Rutas alternativas sin prefijo 'cl-' para compatibilidad
   { path: 'contacto', redirectTo: '/cl-contacto', pathMatch: 'full' },
@@ -29,6 +33,8 @@ const routes: Routes = [
   { path: 'calculadora', redirectTo: '/cl-calculadora', pathMatch: 'full' },
   { path: 'ejercicios', redirectTo: '/cl-ejercicios', pathMatch: 'full' },
   { path: 'dietas', redirectTo: '/cl-dietas', pathMatch: 'full' },
+  { path: 'historial', redirectTo: '/cl-historial', pathMatch: 'full' },
+  { path: 'configuracion', redirectTo: '/cl-configuracion', pathMatch: 'full' },
   { path: 'inicio', redirectTo: '/cl-body', pathMatch: 'full' },
   { path: 'home', redirectTo: '/cl-body', pathMatch: 'full' }, // 🏠 Ruta home para compatibilidad
   { path: 'login', redirectTo: '/cl-login', pathMatch: 'full' }, // 🔑 Ruta login para compatibilidad

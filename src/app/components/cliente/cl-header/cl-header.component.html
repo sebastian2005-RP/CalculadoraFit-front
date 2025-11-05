@@ -24,9 +24,23 @@
             <span class="saludo">👋 Hola</span>
             <span class="nombre">{{ nombreCorto }}</span>
           </div>
-          <button class="btn-logout" (click)="cerrarSesion()">
-            <i class="fas fa-sign-out-alt"></i>
+          <button class="btn-menu-cuenta" (click)="toggleMenuCuenta()">
+            <i class="fas fa-chevron-down"></i>
           </button>
+          
+          <!-- 📋 Menú desplegable de cuenta -->
+          <div class="menu-cuenta" *ngIf="mostrarMenuCuenta">
+            <button class="menu-item" (click)="irAHistorial()">
+              <i class="fas fa-history"></i> Ver Historial
+            </button>
+            <button class="menu-item" (click)="irAConfiguracion()">
+              <i class="fas fa-cog"></i> Configuración
+            </button>
+            <hr class="menu-divider">
+            <button class="menu-item logout" (click)="cerrarSesion()">
+              <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+            </button>
+          </div>
         </div>
       </ng-container>
     </div>

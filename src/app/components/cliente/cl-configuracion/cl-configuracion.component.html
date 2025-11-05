@@ -1,0 +1,330 @@
+<section class="configuracion-section">
+  <div class="container configuracion-container">
+    
+    <!-- 📢 Mensajes de éxito/error -->
+    <div class="mensaje-alerta" *ngIf="mensajeExito" [class.exito]="mensajeExito">
+      <i class="fas fa-check-circle"></i>
+      {{ mensajeExito }}
+    </div>
+    <div class="mensaje-alerta" *ngIf="mensajeError" [class.error]="mensajeError">
+      <i class="fas fa-exclamation-circle"></i>
+      {{ mensajeError }}
+    </div>
+
+    <!-- 📄 Encabezado -->
+    <div class="config-header">
+      <h1><i class="fas fa-sliders-h"></i> Configuración de Cuenta</h1>
+      <p class="subtitle">Personaliza tu experiencia y gestiona tu privacidad</p>
+    </div>
+
+    <div class="config-layout">
+      
+      <!-- 🔘 Menú lateral -->
+      <aside class="config-menu">
+        <button 
+          class="menu-btn" 
+          [class.activo]="formularioActivo === 'perfil'"
+          (click)="seleccionarFormulario('perfil')">
+          <i class="fas fa-user"></i>
+          <span>Perfil</span>
+        </button>
+        <button 
+          class="menu-btn" 
+          [class.activo]="formularioActivo === 'seguridad'"
+          (click)="seleccionarFormulario('seguridad')">
+          <i class="fas fa-lock"></i>
+          <span>Seguridad</span>
+        </button>
+        <button 
+          class="menu-btn" 
+          [class.activo]="formularioActivo === 'privacidad'"
+          (click)="seleccionarFormulario('privacidad')">
+          <i class="fas fa-shield-alt"></i>
+          <span>Privacidad</span>
+        </button>
+        <button 
+          class="menu-btn" 
+          [class.activo]="formularioActivo === 'notificaciones'"
+          (click)="seleccionarFormulario('notificaciones')">
+          <i class="fas fa-bell"></i>
+          <span>Notificaciones</span>
+        </button>
+        <hr class="menu-divider">
+        <button class="menu-btn danger" (click)="descargarDatos()">
+          <i class="fas fa-download"></i>
+          <span>Descargar Datos</span>
+        </button>
+        <button class="menu-btn danger" (click)="eliminarCuenta()">
+          <i class="fas fa-trash-alt"></i>
+          <span>Eliminar Cuenta</span>
+        </button>
+      </aside>
+
+      <!-- 📝 Contenido principal -->
+      <main class="config-content">
+
+        <!-- ===== PERFIL ===== -->
+        <div class="config-panel" *ngIf="formularioActivo === 'perfil'">
+          <h2><i class="fas fa-user-circle"></i> Información de Perfil</h2>
+          <p class="panel-desc">Actualiza tu información personal</p>
+
+          <form class="config-form">
+            <div class="form-group">
+              <label>Nombres</label>
+              <input 
+                type="text" 
+                placeholder="Tu nombre completo"
+                [(ngModel)]="formPerfil.nombres"
+                name="nombres">
+            </div>
+
+            <div class="form-group">
+              <label>Correo Electrónico</label>
+              <input 
+                type="email" 
+                placeholder="tu@email.com"
+                [(ngModel)]="formPerfil.email"
+                name="email">
+            </div>
+
+            <div class="form-group">
+              <label>Teléfono</label>
+              <input 
+                type="tel" 
+                placeholder="+57 123 456 7890"
+                [(ngModel)]="formPerfil.telefono"
+                name="telefono">
+            </div>
+
+            <div class="form-group">
+              <label>Fecha de Nacimiento</label>
+              <input 
+                type="date"
+                [(ngModel)]="formPerfil.fechaNacimiento"
+                name="fechaNacimiento">
+            </div>
+
+            <button 
+              type="button" 
+              class="btn-primary"
+              [disabled]="cargando"
+              (click)="guardarPerfil()">
+              <span *ngIf="!cargando"><i class="fas fa-save"></i> Guardar Cambios</span>
+              <span *ngIf="cargando"><i class="fas fa-spinner fa-spin"></i> Guardando...</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- ===== SEGURIDAD ===== -->
+        <div class="config-panel" *ngIf="formularioActivo === 'seguridad'">
+          <h2><i class="fas fa-lock"></i> Seguridad</h2>
+          <p class="panel-desc">Protege tu cuenta con una contraseña segura</p>
+
+          <form class="config-form">
+            <div class="alert-info">
+              <i class="fas fa-info-circle"></i>
+              <p>Por seguridad, debes confirmar tu contraseña actual para hacer cambios</p>
+            </div>
+
+            <div class="form-group">
+              <label>Contraseña Actual</label>
+              <input 
+                type="password" 
+                placeholder="Ingresa tu contraseña actual"
+                [(ngModel)]="formSeguridad.passwordActual"
+                name="passwordActual">
+            </div>
+
+            <div class="form-group">
+              <label>Nueva Contraseña</label>
+              <input 
+                type="password" 
+                placeholder="Ingresa una nueva contraseña"
+                [(ngModel)]="formSeguridad.passwordNueva"
+                name="passwordNueva">
+            </div>
+
+            <div class="form-group">
+              <label>Confirmar Nueva Contraseña</label>
+              <input 
+                type="password" 
+                placeholder="Repite la nueva contraseña"
+                [(ngModel)]="formSeguridad.passwordConfirmar"
+                name="passwordConfirmar">
+            </div>
+
+            <button 
+              type="button" 
+              class="btn-primary"
+              [disabled]="cargando"
+              (click)="cambiarPassword()">
+              <span *ngIf="!cargando"><i class="fas fa-key"></i> Cambiar Contraseña</span>
+              <span *ngIf="cargando"><i class="fas fa-spinner fa-spin"></i> Procesando...</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- ===== PRIVACIDAD ===== -->
+        <div class="config-panel" *ngIf="formularioActivo === 'privacidad'">
+          <h2><i class="fas fa-shield-alt"></i> Privacidad</h2>
+          <p class="panel-desc">Controla cómo se comparten tus datos</p>
+
+          <form class="config-form">
+            <div class="toggle-group">
+              <div class="toggle-item">
+                <div class="toggle-info">
+                  <label>Perfil Público</label>
+                  <p class="toggle-desc">Otros usuarios pueden ver tu perfil</p>
+                </div>
+                <div class="toggle-switch">
+                  <input 
+                    type="checkbox" 
+                    [(ngModel)]="privacidad.perfilPublico"
+                    name="perfilPublico"
+                    id="perfilPublico">
+                  <label for="perfilPublico"></label>
+                </div>
+              </div>
+
+              <div class="toggle-item">
+                <div class="toggle-info">
+                  <label>Compartir Datos Anónimos</label>
+                  <p class="toggle-desc">Ayuda a mejorar nuestros servicios con datos anónimos</p>
+                </div>
+                <div class="toggle-switch">
+                  <input 
+                    type="checkbox" 
+                    [(ngModel)]="privacidad.compartirDatos"
+                    name="compartirDatos"
+                    id="compartirDatos">
+                  <label for="compartirDatos"></label>
+                </div>
+              </div>
+
+              <div class="toggle-item">
+                <div class="toggle-info">
+                  <label>Notificaciones por Correo</label>
+                  <p class="toggle-desc">Recibe actualizaciones importantes por email</p>
+                </div>
+                <div class="toggle-switch">
+                  <input 
+                    type="checkbox" 
+                    [(ngModel)]="privacidad.notificacionesEmail"
+                    name="notificacionesEmail"
+                    id="notificacionesEmail">
+                  <label for="notificacionesEmail"></label>
+                </div>
+              </div>
+
+              <div class="toggle-item">
+                <div class="toggle-info">
+                  <label>Notificaciones por SMS</label>
+                  <p class="toggle-desc">Recibe alertas importantes por mensaje de texto</p>
+                </div>
+                <div class="toggle-switch">
+                  <input 
+                    type="checkbox" 
+                    [(ngModel)]="privacidad.notificacionesSMS"
+                    name="notificacionesSMS"
+                    id="notificacionesSMS">
+                  <label for="notificacionesSMS"></label>
+                </div>
+              </div>
+            </div>
+
+            <button 
+              type="button" 
+              class="btn-primary"
+              [disabled]="cargando"
+              (click)="guardarPrivacidad()">
+              <span *ngIf="!cargando"><i class="fas fa-save"></i> Guardar Cambios</span>
+              <span *ngIf="cargando"><i class="fas fa-spinner fa-spin"></i> Guardando...</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- ===== NOTIFICACIONES ===== -->
+        <div class="config-panel" *ngIf="formularioActivo === 'notificaciones'">
+          <h2><i class="fas fa-bell"></i> Preferencias de Notificaciones</h2>
+          <p class="panel-desc">Personaliza qué notificaciones deseas recibir</p>
+
+          <form class="config-form">
+            <div class="toggle-group">
+              <div class="toggle-item">
+                <div class="toggle-info">
+                  <label>Nuevos Cálculos Completados</label>
+                  <p class="toggle-desc">Notificaciones cuando completes una evaluación de salud</p>
+                </div>
+                <div class="toggle-switch">
+                  <input 
+                    type="checkbox" 
+                    [(ngModel)]="notificaciones.calculosNuevos"
+                    name="calculosNuevos"
+                    id="calculosNuevos">
+                  <label for="calculosNuevos"></label>
+                </div>
+              </div>
+
+              <div class="toggle-item">
+                <div class="toggle-info">
+                  <label>Actualizaciones del Blog</label>
+                  <p class="toggle-desc">Recibe notificaciones de nuevos artículos publicados</p>
+                </div>
+                <div class="toggle-switch">
+                  <input 
+                    type="checkbox" 
+                    [(ngModel)]="notificaciones.actualizacionesBlog"
+                    name="actualizacionesBlog"
+                    id="actualizacionesBlog">
+                  <label for="actualizacionesBlog"></label>
+                </div>
+              </div>
+
+              <div class="toggle-item">
+                <div class="toggle-info">
+                  <label>Ofertas y Promociones</label>
+                  <p class="toggle-desc">Entérate de ofertas especiales y promociones exclusivas</p>
+                </div>
+                <div class="toggle-switch">
+                  <input 
+                    type="checkbox" 
+                    [(ngModel)]="notificaciones.ofertas"
+                    name="ofertas"
+                    id="ofertas">
+                  <label for="ofertas"></label>
+                </div>
+              </div>
+
+              <div class="toggle-item">
+                <div class="toggle-info">
+                  <label>Recordatorios de Salud</label>
+                  <p class="toggle-desc">Recordatorios para mantener tus evaluaciones al día</p>
+                </div>
+                <div class="toggle-switch">
+                  <input 
+                    type="checkbox" 
+                    [(ngModel)]="notificaciones.recordatorios"
+                    name="recordatorios"
+                    id="recordatorios">
+                  <label for="recordatorios"></label>
+                </div>
+              </div>
+            </div>
+
+            <button 
+              type="button" 
+              class="btn-primary"
+              [disabled]="cargando"
+              (click)="guardarNotificaciones()">
+              <span *ngIf="!cargando"><i class="fas fa-save"></i> Guardar Preferencias</span>
+              <span *ngIf="cargando"><i class="fas fa-spinner fa-spin"></i> Guardando...</span>
+            </button>
+          </form>
+        </div>
+
+      </main>
+
+    </div>
+
+  </div>
+</section>

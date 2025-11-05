@@ -415,3 +415,41 @@
     justify-content: center;
   }
 }
+
+/* Botones nuevos */
+.btn-copy {
+  background: #edf2ff;
+  color: #3730a3;
+  border: 1px solid #c7d2fe;
+}
+
+.btn-print {
+  background: #f0fdf4;
+  color: #065f46;
+  border: 1px solid #bbf7d0;
+}
+
+.btn-copy:hover, .btn-print:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+/* Badge IMC */
+.imc-badge {
+  margin-left: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.imc-badge .badge {
+  padding: 6px 10px;
+  border-radius: 14px;
+  font-weight: 700;
+  color: white;
+  font-size: 13px;
+}
+
+.imc-badge .badge.normal { background: #10b981; }
+.imc-badge .badge.bajo { background: #f59e0b; }
+.imc-badge .badge.sobrepeso { background: #f97316; }
+.imc-badge .badge.obesidad { background: #ef4444; }

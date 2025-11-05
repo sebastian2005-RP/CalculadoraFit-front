@@ -1,0 +1,166 @@
+<section class="historial-section">
+    <div class="container">
+        <div class="historial-container">
+            <!-- Encabezado -->
+            <div class="historial-header">
+                <h1><i class="fas fa-history"></i> Mi Historial de Cálculos</h1>
+                <p class="subtitle">Revisa todos los cálculos de salud que has realizado</p>
+            </div>
+
+            <!-- Vista de detalle -->
+            <div *ngIf="resultadoSeleccionado" class="detail-section">
+                <button class="btn-back" (click)="cerrarDetalleResultado()">
+                    <i class="fas fa-arrow-left"></i> Volver al historial
+                </button>
+                
+                <div class="detail-card">
+                    <div class="detail-header">
+                        <h2><i class="fas fa-file-alt"></i> Detalles del Cálculo</h2>
+                        <span class="date-badge">
+                            <i class="fas fa-calendar-alt"></i>
+                            {{ resultadoSeleccionado.fechaCreacion | date: 'dd/MM/yyyy HH:mm' }}
+                        </span>
+                    </div>
+
+                    <div class="detail-metrics-grid">
+                        <div class="metric-card">
+                            <span class="metric-icon">📊</span>
+                            <span class="metric-label">Índice de Masa Corporal</span>
+                            <span class="metric-value">{{ resultadoSeleccionado.imc }}</span>
+                            <span class="metric-status" [ngClass]="'status-' + (resultadoSeleccionado.imc < 18.5 ? 'bajo' : resultadoSeleccionado.imc < 25 ? 'normal' : resultadoSeleccionado.imc < 30 ? 'sobrepeso' : 'obeso')">
+                                {{ resultadoSeleccionado.imc < 18.5 ? 'Bajo peso' : resultadoSeleccionado.imc < 25 ? 'Peso normal' : resultadoSeleccionado.imc < 30 ? 'Sobrepeso' : 'Obesidad' }}
+                            </span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-icon">⚖️</span>
+                            <span class="metric-label">Peso Ideal</span>
+                            <span class="metric-value">{{ resultadoSeleccionado.pesoIdeal }}</span>
+                            <span class="metric-unit">kg</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-icon">🔥</span>
+                            <span class="metric-label">Calorías Diarias</span>
+                            <span class="metric-value">{{ resultadoSeleccionado.caloriasDiarias }}</span>
+                            <span class="metric-unit">kcal</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-icon">💧</span>
+                            <span class="metric-label">Agua Recomendada</span>
+                            <span class="metric-value">{{ resultadoSeleccionado.litrosAgua }}</span>
+                            <span class="metric-unit">L/día</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-content">
+                        <div class="content-section">
+                            <h3><i class="fas fa-stethoscope"></i> Diagnóstico</h3>
+                            <p>{{ resultadoSeleccionado.diagnostico }}</p>
+                        </div>
+
+                        <div class="content-section">
+                            <h3><i class="fas fa-lightbulb"></i> Recomendaciones</h3>
+                            <p>{{ resultadoSeleccionado.recomendaciones }}</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-actions">
+                        <button class="btn-action btn-primary" (click)="descargarResultado(resultadoSeleccionado)">
+                            <i class="fas fa-download"></i> Descargar JSON
+                        </button>
+                        <button class="btn-action btn-danger" (click)="eliminarResultado(resultadoSeleccionado.id)">
+                            <i class="fas fa-trash"></i> Eliminar
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vista de lista -->
+            <div *ngIf="!resultadoSeleccionado" class="list-section">
+                <!-- Barra de búsqueda -->
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" 
+                           [(ngModel)]="busquedaFiltro" 
+                           placeholder="Buscar por diagnóstico o IMC..."
+                           class="search-input">
+                </div>
+
+                <!-- Estado de carga -->
+                <div *ngIf="cargandoHistorial" class="loading-state">
+                    <div class="spinner"></div>
+                    <p>Cargando tu historial...</p>
+                </div>
+
+                <!-- Estado vacío -->
+                <div *ngIf="!cargandoHistorial && historialResultados.length === 0" class="empty-state">
+                    <i class="fas fa-inbox"></i>
+                    <h3>No tienes cálculos registrados</h3>
+                    <p>Completa el formulario de la calculadora para ver tu historial aquí</p>
+                    <a routerLink="/cl-calculadora" class="btn-cta">
+                        <i class="fas fa-calculator"></i> Ir a Calculadora
+                    </a>
+                </div>
+
+                <!-- Lista de resultados -->
+                <div *ngIf="!cargandoHistorial && resultadosFiltrados.length > 0" class="history-list">
+                    <!-- Estadísticas -->
+                    <div class="history-stats">
+                        <div class="stat-card">
+                            <span class="stat-number">{{ historialResultados.length }}</span>
+                            <span class="stat-label">Cálculos totales</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">{{ historialResultados[0].imc | number: '1.1-2' }}</span>
+                            <span class="stat-label">IMC Actual</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">{{ historialResultados[0].caloriasDiarias }}</span>
+                            <span class="stat-label">Calorías Diarias</span>
+                        </div>
+                    </div>
+
+                    <!-- Timeline -->
+                    <div class="history-timeline">
+                        <div class="timeline-item" *ngFor="let resultado of resultadosFiltrados; let i = index">
+                            <div class="timeline-marker" [ngClass]="'priority-' + (i % 3)"></div>
+                            <button class="result-card" (click)="verDetalleResultado(resultado)">
+                                <div class="result-card-header">
+                                    <span class="result-date">
+                                        <i class="fas fa-calendar"></i>
+                                        {{ resultado.fechaCreacion | date: 'dd/MM/yyyy' }}
+                                    </span>
+                                    <span class="result-time">
+                                        <i class="fas fa-clock"></i>
+                                        {{ resultado.fechaCreacion | date: 'HH:mm' }}
+                                    </span>
+                                </div>
+                                <div class="result-card-body">
+                                    <div class="imc-badge" [ngClass]="'imc-' + (resultado.imc < 18.5 ? 'bajo' : resultado.imc < 25 ? 'normal' : resultado.imc < 30 ? 'sobrepeso' : 'obeso')">
+                                        IMC: {{ resultado.imc | number: '1.1-2' }}
+                                    </div>
+                                    <div class="result-metrics">
+                                        <span><i class="fas fa-fire"></i> {{ resultado.caloriasDiarias }} kcal</span>
+                                        <span><i class="fas fa-droplet"></i> {{ resultado.litrosAgua }} L</span>
+                                        <span><i class="fas fa-weight"></i> {{ resultado.pesoIdeal }} kg</span>
+                                    </div>
+                                </div>
+                                <div class="result-card-footer">
+                                    <p>{{ resultado.diagnostico | slice: 0: 120 }}...</p>
+                                </div>
+                                <div class="card-arrow">
+                                    <i class="fas fa-chevron-right"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mensaje si no hay resultados en búsqueda -->
+                    <div *ngIf="resultadosFiltrados.length === 0 && busquedaFiltro.trim()" class="no-results">
+                        <i class="fas fa-search"></i>
+                        <p>No se encontraron resultados para "{{ busquedaFiltro }}"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

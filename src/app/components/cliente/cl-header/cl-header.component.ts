@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { Router } from '@angular/router';
 import { ClLoginComponent } from '../cl-login/cl-login.component';
 import { ClRegisterComponent } from '../cl-register/cl-register.component';
 import { Usuario } from '../../../models/usuario.model';
@@ -15,10 +16,14 @@ export class ClHeaderComponent implements OnInit {
   usuarioLogueado: Usuario | null = null;
   nombreCorto: string = 'Usuario';
   mostrarMenu: boolean = false;
+  
+  // 📋 Propiedades para menú de cuenta
+  mostrarMenuCuenta = false;
 
   constructor(
     private dialog: MatDialog,
-    public authService: AuthService  // 👈 Hacer público para usar en el template
+    public authService: AuthService,  // 👈 Hacer público para usar en el template
+    private router: Router
   ) { }
 
   ngOnInit(): void {
@@ -64,6 +69,7 @@ export class ClHeaderComponent implements OnInit {
   cerrarSesion(): void {
     this.usuarioLogueado = null;
     localStorage.removeItem('usuario');
+    this.mostrarMenuCuenta = false;
   }
  
   
@@ -75,5 +81,21 @@ export class ClHeaderComponent implements OnInit {
   cerrarMenu(): void {
     this.mostrarMenu = false;
   }
-  
+
+  // 👤 Alternar menú de cuenta
+  toggleMenuCuenta() {
+    this.mostrarMenuCuenta = !this.mostrarMenuCuenta;
+  }
+
+  // 📋 Navegar a historial
+  irAHistorial() {
+    this.mostrarMenuCuenta = false;
+    this.router.navigate(['/cl-historial']);
+  }
+
+  // ⚙️ Navegar a configuración
+  irAConfiguracion() {
+    this.mostrarMenuCuenta = false;
+    this.router.navigate(['/cl-configuracion']);
+  }
 }

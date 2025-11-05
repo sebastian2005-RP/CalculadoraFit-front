@@ -86,6 +86,49 @@ export class AdmResultDetailComponent {
     }
   }
 
+  // Copiar JSON al portapapeles
+  async copiarJSON() {
+    try {
+      const json = JSON.stringify(this.data, null, 2);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(json);
+        // feedback mínimo: console (la UI puede mostrar un snackbar)
+        console.log('Resultado copiado al portapapeles');
+      } else {
+        // Fallback: crear textarea y copiar
+        const ta = document.createElement('textarea');
+        ta.value = json;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        console.log('Resultado copiado (fallback)');
+      }
+    } catch (err) {
+      console.error('No se pudo copiar al portapapeles:', err);
+    }
+  }
+
+  // Imprimir la sección del modal
+  imprimir() {
+    try {
+      const contenido = document.querySelector('.modal-content');
+      if (!contenido) return;
+      const ventana = window.open('', '_blank', 'width=800,height=600');
+      if (!ventana) return;
+      ventana.document.write('<html><head><title>Reporte Salud</title>');
+      ventana.document.write('<link rel="stylesheet" href="/styles.css">');
+      ventana.document.write('</head><body>');
+      ventana.document.write(contenido.innerHTML);
+      ventana.document.write('</body></html>');
+      ventana.document.close();
+      ventana.focus();
+      setTimeout(() => ventana.print(), 300);
+    } catch (err) {
+      console.error('Error imprimiendo:', err);
+    }
+  }
+
   // Métodos auxiliares para obtener datos del usuario
   obtenerNombres(): string {
     const u: any = this.data?.usuario;

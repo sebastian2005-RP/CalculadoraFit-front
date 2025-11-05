@@ -26,6 +26,8 @@ import { AdmResultSaludComponent } from './components/admin/adm-result-salud/adm
 import { AdmModalUsuarioComponent } from './components/admin/adm-modal-usuario/adm-modal-usuario.component';
 import { AdmResultDetailComponent } from './components/admin/adm-result-detail/adm-result-detail.component';
 import { AdmMensajesComponent } from './components/admin/adm-mensajes/adm-mensajes.component';
+import { ClHistorialComponent } from './components/cliente/cl-historial/cl-historial.component';
+import { ClConfiguracionComponent } from './components/cliente/cl-configuracion/cl-configuracion.component';
 
 
 @NgModule({
@@ -47,7 +49,9 @@ import { AdmMensajesComponent } from './components/admin/adm-mensajes/adm-mensaj
     AdmResultSaludComponent,
     AdmModalUsuarioComponent,
     AdmResultDetailComponent,
-    AdmMensajesComponent
+    AdmMensajesComponent,
+    ClHistorialComponent,
+    ClConfiguracionComponent
   ],
   imports: [
     BrowserModule,

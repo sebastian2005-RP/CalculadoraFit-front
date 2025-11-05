@@ -131,7 +131,239 @@ export class ClCalculadoraComponent implements OnInit {
     this.mostrarModal = false;
   }
 
-  // 🏥 Método para procesar enfermedades antes de enviar a BD
+  // �️ Generar rutina de ejercicios personalizada
+  generarRutina(): any {
+    const imc = this.resultados.imc;
+    const objetivo = this.calculadora.objetivoSalud || '';
+    const actividad = this.calculadora.nivelActividad || '';
+    const enfermedades = this.calculadora.enfermedades || '';
+
+    let rutina: any = {
+      duracion: '30-45 min',
+      frecuencia: '3-4 veces por semana',
+      ejercicios: []
+    };
+
+    // Determinar tipo de ejercicio según objetivo e IMC
+    if (objetivo.includes('perder')) {
+      rutina.objetivo = 'Pérdida de peso';
+      rutina.intensidad = 'Moderada a Alta';
+      rutina.ejercicios = [
+        '🚴 Cardio: Trote, ciclismo o natación (20-25 min)',
+        '⛹️ HIIT: Intervalos de alta intensidad (10-15 min)',
+        '💪 Fortalecimiento: Pesas o bandas elásticas (10-15 min)'
+      ];
+    } else if (objetivo.includes('ganar')) {
+      rutina.objetivo = 'Ganancia muscular';
+      rutina.intensidad = 'Alta';
+      rutina.ejercicios = [
+        '💪 Levantamiento de pesas: 3-4 series x 8-12 reps',
+        '🏋️ Ejercicios compuestos: Sentadillas, press de banca, peso muerto',
+        '⏸️ Descanso: 60-90 segundos entre series'
+      ];
+    } else if (objetivo.includes('mantener')) {
+      rutina.objetivo = 'Mantenimiento de peso';
+      rutina.intensidad = 'Moderada';
+      rutina.ejercicios = [
+        '🚶 Actividad cardiovascular: 150 min/semana (caminar, nadar)',
+        '💪 Fortalecimiento: 2-3 sesiones por semana',
+        '🧘 Flexibilidad: Yoga o estiramientos (2-3 veces/semana)'
+      ];
+    } else {
+      rutina.objetivo = 'Mejora general de salud';
+      rutina.intensidad = 'Ligera a Moderada';
+      rutina.ejercicios = [
+        '🚶 Caminata diaria: 30 minutos',
+        '🧘 Yoga o Pilates: 2-3 veces por semana',
+        '🏃 Actividad recreativa: Deportes, baile, senderismo'
+      ];
+    }
+
+    // Ajustes por condiciones médicas
+    if (enfermedades && enfermedades.toLowerCase().includes('cardíaca')) {
+      rutina.advertencia = '⚠️ Consulta con tu cardiólogo antes de comenzar. Evita ejercicio intenso.';
+      rutina.ejercicios = ['🚶 Caminata suave', '🧘 Yoga relajante', '🏊 Natación suave'];
+    } else if (enfermedades && enfermedades.toLowerCase().includes('asma')) {
+      rutina.recomendacion = '💡 Prefiere ambientes cerrados. Usa inhalador si es necesario.';
+    } else if (enfermedades && enfermedades.toLowerCase().includes('artritis')) {
+      rutina.recomendacion = '💡 Prioriza ejercicios de bajo impacto: Natación, Tai Chi, Pilates.';
+    }
+
+    return rutina;
+  }
+
+  // 🥗 Generar plan nutricional personalizado
+  generarPlanNutricional(): any {
+    const imc = this.resultados.imc;
+    const objetivo = this.calculadora.objetivoSalud || '';
+    const calorias = this.resultados.calorias;
+    const enfermedades = this.calculadora.enfermedades || '';
+
+    const plan: any = {
+      calorias: calorias,
+      distribucion: {}
+    };
+
+    if (objetivo.includes('perder')) {
+      plan.dieta = 'Déficit calórico (-500 kcal)';
+      plan.calorias = Math.round(calorias - 500);
+      plan.distribucion = {
+        proteina: '30-35%',
+        carbohidratos: '40-45%',
+        grasas: '20-25%'
+      };
+      plan.alimentos = {
+        proteina: ['Pollo, pavo, pescado', 'Huevos, yogur griego', 'Legumbres'],
+        carbohidratos: ['Arroz integral, avena', 'Batata, pan integral', 'Frutas y verduras'],
+        grasas: ['Aceite de oliva', 'Frutos secos', 'Aguacate']
+      };
+    } else if (objetivo.includes('ganar')) {
+      plan.dieta = 'Superávit calórico (+300-500 kcal)';
+      plan.calorias = Math.round(calorias + 400);
+      plan.distribucion = {
+        proteina: '30%',
+        carbohidratos: '50%',
+        grasas: '20%'
+      };
+      plan.alimentos = {
+        proteina: ['Carnes rojas magras', 'Salmón', 'Proteína en polvo', 'Huevos'],
+        carbohidratos: ['Pasta, arroz blanco', 'Pan integral', 'Plátanos, miel'],
+        grasas: ['Cacahuetes, almendras', 'Aceite de coco', 'Productos lácteos']
+      };
+    } else {
+      plan.dieta = 'Dieta equilibrada';
+      plan.distribucion = {
+        proteina: '25-30%',
+        carbohidratos: '45-50%',
+        grasas: '20-25%'
+      };
+      plan.alimentos = {
+        proteina: ['Pescado blanco y azul', 'Legumbres', 'Pollo'],
+        carbohidratos: ['Cereales integrales', 'Frutas y verduras', 'Tubérculos'],
+        grasas: ['Aceites vegetales', 'Frutos secos', 'Semillas']
+      };
+    }
+
+    // Recomendaciones por enfermedad
+    if (enfermedades && enfermedades.toLowerCase().includes('diabetes')) {
+      plan.restriccion = 'Limita azúcares simples. Prioriza carbohidratos complejos e índice glucémico bajo.';
+    } else if (enfermedades && enfermedades.toLowerCase().includes('hipertensión')) {
+      plan.restriccion = 'Reduce sal. Aumenta potasio (plátanos, espinaca). Evita procesados.';
+    } else if (enfermedades && enfermedades.toLowerCase().includes('colesterol')) {
+      plan.restriccion = 'Limita grasas saturadas. Aumenta fibra y ácidos grasos omega-3.';
+    }
+
+    return plan;
+  }
+
+  // 🎯 Generar metas semanales
+  generarMetasSemanales(): any {
+    const imc = this.resultados.imc;
+    const objetivo = this.calculadora.objetivoSalud || '';
+    const agua = this.resultados.agua;
+
+    const metas: any = [];
+
+    // Metas generales
+    metas.push({
+      titulo: '💧 Hidratación',
+      meta: `Beber ${agua}L de agua al día`,
+      frecuencia: 'Diariamente',
+      progreso: 0
+    });
+
+    metas.push({
+      titulo: '😴 Descanso',
+      meta: 'Dormir 7-8 horas por noche',
+      frecuencia: 'Diariamente',
+      progreso: 0
+    });
+
+    // Metas según objetivo
+    if (objetivo.includes('perder')) {
+      metas.push({
+        titulo: '⚖️ Peso',
+        meta: 'Perder 0.5-1 kg por semana',
+        frecuencia: 'Semanal',
+        progreso: 0
+      });
+      metas.push({
+        titulo: '🏃 Ejercicio cardio',
+        meta: '150 minutos de cardio moderado',
+        frecuencia: 'Por semana',
+        progreso: 0
+      });
+    } else if (objetivo.includes('ganar')) {
+      metas.push({
+        titulo: '💪 Masa muscular',
+        meta: 'Ganar 0.5-1 kg de masa muscular',
+        frecuencia: 'Por mes',
+        progreso: 0
+      });
+      metas.push({
+        titulo: '🏋️ Fuerza',
+        meta: 'Aumentar peso levantado 5-10%',
+        frecuencia: 'Mensual',
+        progreso: 0
+      });
+    }
+
+    metas.push({
+      titulo: '📊 Medidas',
+      meta: 'Tomar medidas corporales',
+      frecuencia: 'Cada 2 semanas',
+      progreso: 0
+    });
+
+    return metas;
+  }
+
+  // 💡 Generar consejos prácticos
+  generarConsejos(): string[] {
+    const imc = this.resultados.imc;
+    const objetivo = this.calculadora.objetivoSalud || '';
+    const actividad = this.calculadora.nivelActividad || '';
+    const enfermedades = this.calculadora.enfermedades || '';
+
+    const consejos: string[] = [];
+
+    // Consejos por IMC
+    if (imc < 18.5) {
+      consejos.push('📈 Aumenta tu ingesta calórica con alimentos nutritivos y densos en calorías.');
+      consejos.push('💪 Enfócate en ganar masa muscular mediante entrenamiento de fuerza.');
+    } else if (imc >= 25 && imc < 30) {
+      consejos.push('⚖️ Realiza cambios progresivos en tu dieta: reduce azúcares y procesados.');
+      consejos.push('🚴 Incrementa tu actividad física de forma gradual.');
+    } else if (imc >= 30) {
+      consejos.push('🚨 Considera consultar con un nutricionista profesional.');
+      consejos.push('🏥 Realiza chequeos médicos regulares para descartar complicaciones.');
+    }
+
+    // Consejos por nivel de actividad
+    if (actividad.toLowerCase().includes('sedentario')) {
+      consejos.push('🚶 Comienza con actividad ligera: caminar 30 minutos diarios.');
+      consejos.push('⏱️ Evita estar sentado por más de 1 hora seguida.');
+    } else if (actividad.toLowerCase().includes('intenso') || actividad.toLowerCase().includes('activo')) {
+      consejos.push('🔄 Varía tu rutina de ejercicio para evitar mesetas.');
+      consejos.push('🛡️ Asegúrate de recuperarte adecuadamente (descanso y nutrición).');
+    }
+
+    // Consejos generales
+    consejos.push('📱 Usa una app para registrar tus comidas y analizar patrones.');
+    consejos.push('👥 Busca apoyo: un entrenador personal o grupo de motivación puede ayudarte.');
+    consejos.push('📅 Haz un seguimiento mensual: peso, medidas, fotos, cómo te sientes.');
+    consejos.push('🧠 Mantén una mentalidad positiva: los cambios llevan tiempo.');
+
+    // Consejos por enfermedad
+    if (enfermedades && enfermedades.toLowerCase().includes('estrés') || enfermedades && enfermedades.toLowerCase().includes('ansiedad')) {
+      consejos.push('🧘 Practica meditación o técnicas de respiración profunda.');
+      consejos.push('🎵 El ejercicio regular reduce significativamente el estrés y la ansiedad.');
+    }
+
+    return consejos;
+  }
+
+  // �🏥 Método para procesar enfermedades antes de enviar a BD
   procesarEnfermedades() {
     // Si seleccionó "Otra" y escribió algo, usar el texto personalizado
     if (this.calculadora.enfermedades === 'Otra' && this.otraEnfermedadTexto?.trim()) {

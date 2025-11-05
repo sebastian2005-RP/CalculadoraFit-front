@@ -10,6 +10,9 @@
           <p class="email">{{ obtenerEmail() }}</p>
           <span class="fecha">Registro: {{ formatearFecha(data.fechaRegistro) }}</span>
         </div>
+        <div class="imc-badge">
+          <span class="badge {{ obtenerEstadoIMC().clase }}">IMC: {{ data.imc || 'N/A' }}</span>
+        </div>
       </div>
       <button class="close-btn" (click)="cerrar()" type="button">
         <i class="fas fa-times"></i>
@@ -131,10 +134,21 @@
     </div>
 
     <div class="modal-footer">
+      <button class="btn-copy" (click)="copiarJSON()" type="button" title="Copiar JSON">
+        <i class="fas fa-clipboard"></i>
+        <span>Copiar JSON</span>
+      </button>
+
+      <button class="btn-print" (click)="imprimir()" type="button" title="Imprimir">
+        <i class="fas fa-print"></i>
+        <span>Imprimir</span>
+      </button>
+
       <button class="btn-download" (click)="descargar()" type="button">
         <i class="fas fa-download"></i>
         <span>Descargar Reporte</span>
       </button>
+
       <button class="btn-close" (click)="cerrar()" type="button">
         <i class="fas fa-times"></i>
         <span>Cerrar</span>
