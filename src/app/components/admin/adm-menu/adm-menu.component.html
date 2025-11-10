@@ -98,7 +98,7 @@
             <h3>
               <i class="fas fa-chart-line"></i> 
               Crecimiento de Usuarios
-              <span class="badge-real">� FECHAS REALES</span>
+              <!-- <span class="badge-real">� FECHAS REALES</span> -->
             </h3>
             <div class="chart-actions">
               <select>
@@ -127,7 +127,7 @@
             <h3>
               <i class="fas fa-chart-pie"></i> 
               Distribución de IMC
-              <span class="badge-real">💯 DATOS REALES</span>
+              <!-- <span class="badge-real">💯 DATOS REALES</span> -->
             </h3>
             <div class="chart-actions">
               <select>
@@ -210,7 +210,7 @@
         <h3>
           <i class="fas fa-chart-bar"></i> 
           Actividad Semanal
-          <span class="badge-real">⏱️ DATOS REALES</span>
+          <!-- <span class="badge-real">⏱️ DATOS REALES</span> -->
         </h3>
         <div class="chart-container" *ngIf="!cargandoDatos">
           <canvas baseChart
@@ -226,8 +226,68 @@
         </div>
       </div>
 
+      <!-- 🦠 NUEVO: Gráfico de Enfermedades Reportadas -->
+      <div class="enfermedades-section">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>
+              <i class="fas fa-virus"></i> 
+              Enfermedades Más Reportadas
+              <span class="badge-info" *ngIf="totalEnfermedadesReportadas > 0">
+                {{ totalEnfermedadesReportadas }} registros
+              </span>
+            </h3>
+            <div class="chart-actions">
+              <select [(ngModel)]="enfermedadSeleccionada" (change)="filtrarPorEnfermedad(enfermedadSeleccionada)">
+                <option value="">Ver todas</option>
+                <option *ngFor="let enf of listaEnfermedades" [value]="enf">{{ enf }}</option>
+              </select>
+              <button *ngIf="enfermedadSeleccionada" class="btn-clear-filter" (click)="limpiarFiltro()">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+          
+          <div class="chart-container" *ngIf="registrosCalculadora.length > 0">
+            <canvas baseChart
+              [data]="enfermedadesData"
+              [options]="enfermedadesOptions"
+              type="bar">
+            </canvas>
+          </div>
+          
+          <div class="chart-placeholder" *ngIf="registrosCalculadora.length === 0">
+            <div class="no-data">
+              <i class="fas fa-exclamation-circle"></i>
+              <p>No hay datos de enfermedades disponibles</p>
+            </div>
+          </div>
+
+          <!-- Lista de usuarios filtrados por enfermedad -->
+          <div class="usuarios-filtrados" *ngIf="enfermedadSeleccionada && usuariosFiltrados.length > 0">
+            <h4>
+              <i class="fas fa-users"></i>
+              Usuarios con {{ enfermedadSeleccionada }} ({{ usuariosFiltrados.length }})
+            </h4>
+            <div class="usuarios-list">
+              <div class="usuario-item" *ngFor="let usuario of usuariosFiltrados">
+                <div class="usuario-info">
+                  <i class="fas fa-user-circle"></i>
+                  <div class="usuario-detalles">
+                    <span class="usuario-id">Usuario #{{ usuario.id }}</span>
+                    <span class="usuario-datos">
+                      {{ usuario.edad }} años · {{ usuario.genero }} · IMC: {{ usuario.imc }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Actividad Reciente -->
-      <div class="recent-activity">
+      <!-- <div class="recent-activity">
         <h3><i class="fas fa-history"></i> Actividad Reciente</h3>
         <div class="activity-list">
           <div class="activity-item">
@@ -262,7 +322,7 @@
             </div>
           </div>
         </div>
-      </div>
+      </div> -->
     </div>
 
     <!-- Sidebar de Estadísticas -->

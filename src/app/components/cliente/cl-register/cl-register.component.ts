@@ -4,6 +4,7 @@ import { Usuario } from '../../../models/usuario.model';
 import { MatDialogRef, MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { ClLoginComponent } from '../cl-login/cl-login.component';
+import { AlertService } from '../../../services/alert.service';
 
 @Component({
   selector: 'app-cl-register',
@@ -25,6 +26,7 @@ export class ClRegisterComponent implements OnInit {
 
   constructor(
     private usuarioService: UsuarioService,
+    private alertService: AlertService,
     public dialogRef: MatDialogRef<ClRegisterComponent>,
     private router: Router,
     private dialog: MatDialog
@@ -39,18 +41,26 @@ export class ClRegisterComponent implements OnInit {
 
     // Validación mínima
     if (!this.usuario.nombres || !this.usuario.apellidos || !this.usuario.email || !this.usuario.password) {
-      this.error = 'Por favor completa todos los campos obligatorios.';
+      this.alertService.advertencia('Campos Incompletos', 'Por favor completa todos los campos obligatorios.');
       return;
     }
 
+    this.alertService.cargando('Registrando usuario...');
+
     this.usuarioService.crear(this.usuario).subscribe({
       next: (res) => {
-        this.success = 'Usuario registrado correctamente.';
-        this.dialogRef.close(res); // cerrar modal y devolver el usuario registrado
+        this.alertService.exitoso(
+          '¡Registro Exitoso!',
+          `Bienvenido ${this.usuario.nombres}. Tu cuenta ha sido creada correctamente.`
+        );
+        this.dialogRef.close(res);
       },
       error: (err) => {
-        this.error = 'Error al registrar usuario.';
         console.error(err);
+        this.alertService.error(
+          'Error al Registrar',
+          'Hubo un problema al crear tu cuenta. Intenta nuevamente.'
+        );
       }
     });
   }

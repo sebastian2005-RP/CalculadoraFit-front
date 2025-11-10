@@ -4,6 +4,8 @@ import { AuthService } from '../../../services/auth.service';
 import { UsuarioService } from '../../../services/usuario.service';
 import { ResultadosaludService } from '../../../services/resultadosalud.service';
 import { ContactoService } from '../../../services/contacto.service';
+import { CalculadoraService } from '../../../services/calculadora.service';
+import { Calculadora } from '../../../models/calculadora.model';
 import { Chart, ChartConfiguration, ChartData, ChartType, registerables } from 'chart.js';
 
 // Registrar todos los componentes de Chart.js
@@ -177,12 +179,68 @@ export class AdmMenuComponent implements OnInit {
     }
   };
 
+  // 🦠 Gráfico de enfermedades (Bar Chart Horizontal)
+  enfermedadesData: ChartData<'bar'> = {
+    labels: [],
+    datasets: [{
+      label: 'Usuarios',
+      data: [],
+      backgroundColor: [
+        '#e74c3c', '#c0392b', // Rojos para críticas
+        '#e67e22', '#d35400', // Naranjas para moderadas
+        '#f39c12', '#f1c40f', // Amarillos
+        '#3498db', '#2980b9', // Azules
+        '#9b59b6'              // Morado
+      ],
+      borderColor: '#fff',
+      borderWidth: 2
+    }]
+  };
+  
+  enfermedadesOptions: ChartConfiguration['options'] = {
+    responsive: true,
+    indexAxis: 'y', // Barras horizontales
+    plugins: {
+      title: {
+        display: true,
+        text: 'Enfermedades Más Reportadas'
+      },
+      legend: {
+        display: false
+      },
+      tooltip: {
+        callbacks: {
+          label: (context: any) => {
+            return `${context.parsed.x} usuario${context.parsed.x !== 1 ? 's' : ''}`;
+          }
+        }
+      }
+    },
+    scales: {
+      x: {
+        beginAtZero: true,
+        ticks: {
+          stepSize: 1
+        }
+      }
+    }
+  };
+
+  // 🦠 Datos para análisis de enfermedades
+  registrosCalculadora: Calculadora[] = [];
+  enfermedadesConteo: { [enfermedad: string]: number } = {};
+  enfermedadesUsuarios: { [enfermedad: string]: any[] } = {};
+  enfermedadSeleccionada: string = '';
+  usuariosFiltrados: any[] = [];
+  totalEnfermedadesReportadas: number = 0;
+
   constructor(
     private router: Router,
     private authService: AuthService,
     private usuarioService: UsuarioService,
     private resultadosService: ResultadosaludService,
-    private contactoService: ContactoService
+    private contactoService: ContactoService,
+    private calculadoraService: CalculadoraService
   ) { }
 
   ngOnInit(): void {
@@ -196,7 +254,10 @@ export class AdmMenuComponent implements OnInit {
     // 📊 Cargar datos del dashboard
     this.cargarDashboard();
     
-    // 🧪 Prueba de parsing de fecha del backend
+    // � Cargar datos de enfermedades
+    this.cargarDatosEnfermedades();
+    
+    // �🧪 Prueba de parsing de fecha del backend
     this.probarFechaBackend();
   }
 
@@ -591,5 +652,109 @@ export class AdmMenuComponent implements OnInit {
   // 🧭 Navegar a sección específica
   navegarA(ruta: string) {
     this.router.navigate([ruta]);
+  }
+
+  // 🦠 ============= MÉTODOS PARA ENFERMEDADES =============
+  
+  // Cargar datos de enfermedades desde la calculadora
+  cargarDatosEnfermedades(): void {
+    this.calculadoraService.obtenerRegistros().subscribe({
+      next: (registros: Calculadora[]) => {
+        this.registrosCalculadora = registros;
+        this.procesarEnfermedades(registros);
+        console.log('🦠 Datos de enfermedades cargados:', registros.length);
+      },
+      error: (error: any) => {
+        console.error('❌ Error al cargar datos de calculadora:', error);
+        this.enfermedadesData = { labels: [], datasets: [{ label: 'Usuarios', data: [], backgroundColor: [], borderColor: '#fff', borderWidth: 2 }] };
+      }
+    });
+  }
+
+  // Procesar datos de enfermedades
+  procesarEnfermedades(registros: Calculadora[]): void {
+    this.enfermedadesConteo = {};
+    this.enfermedadesUsuarios = {};
+    this.totalEnfermedadesReportadas = 0;
+
+    registros.forEach(registro => {
+      const enfermedad = (registro.enfermedades || 'Sin especificar').trim();
+      
+      if (enfermedad && enfermedad !== 'Sin especificar') {
+        // Contar enfermedad
+        this.enfermedadesConteo[enfermedad] = (this.enfermedadesConteo[enfermedad] || 0) + 1;
+        this.totalEnfermedadesReportadas++;
+
+        // Almacenar usuarios por enfermedad
+        if (!this.enfermedadesUsuarios[enfermedad]) {
+          this.enfermedadesUsuarios[enfermedad] = [];
+        }
+        
+        // Obtener info del usuario
+        const usuarioId = registro.usuario?.id || 0;
+        this.enfermedadesUsuarios[enfermedad].push({
+          id: usuarioId,
+          enfermedad: enfermedad,
+          edad: registro.edad,
+          genero: registro.genero,
+          imc: this.calcularIMC(registro.peso, registro.altura)
+        });
+      }
+    });
+
+    this.actualizarGraficoEnfermedades();
+  }
+
+  // Actualizar gráfico de enfermedades
+  actualizarGraficoEnfermedades(): void {
+    // Ordenar por cantidad (mayor a menor)
+    const enfermedadesOrdenadas = Object.entries(this.enfermedadesConteo)
+      .sort(([, a], [, b]) => b - a)
+      .slice(0, 10); // Top 10
+
+    const labels = enfermedadesOrdenadas.map(([enfermedad]) => enfermedad);
+    const datos = enfermedadesOrdenadas.map(([, cantidad]) => cantidad);
+
+    // Colores según criticidad (puedes personalizar)
+    const colores = [
+      '#e74c3c', '#c0392b', '#e67e22', '#d35400', '#f39c12',
+      '#f1c40f', '#3498db', '#2980b9', '#9b59b6', '#8e44ad'
+    ];
+
+    this.enfermedadesData = {
+      labels: labels,
+      datasets: [{
+        label: 'Usuarios',
+        data: datos,
+        backgroundColor: colores.slice(0, datos.length),
+        borderColor: '#fff',
+        borderWidth: 2
+      }]
+    };
+  }
+
+  // Filtrar usuarios por enfermedad seleccionada
+  filtrarPorEnfermedad(enfermedad: string): void {
+    this.enfermedadSeleccionada = enfermedad;
+    this.usuariosFiltrados = this.enfermedadesUsuarios[enfermedad] || [];
+    console.log(`🔍 Filtrando por: ${enfermedad}, Usuarios: ${this.usuariosFiltrados.length}`);
+  }
+
+  // Limpiar filtro
+  limpiarFiltro(): void {
+    this.enfermedadSeleccionada = '';
+    this.usuariosFiltrados = [];
+  }
+
+  // Calcular IMC
+  private calcularIMC(peso: number, alturaCm: number): number {
+    if (!peso || !alturaCm) return 0;
+    const alturaMetros = alturaCm / 100;
+    return Number((peso / (alturaMetros * alturaMetros)).toFixed(1));
+  }
+
+  // Obtener lista de enfermedades únicas
+  get listaEnfermedades(): string[] {
+    return Object.keys(this.enfermedadesConteo).sort();
   }
 }

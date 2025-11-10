@@ -5,6 +5,7 @@ import { ClLoginComponent } from '../cl-login/cl-login.component';
 import { ClRegisterComponent } from '../cl-register/cl-register.component';
 import { Usuario } from '../../../models/usuario.model';
 import { AuthService } from '../../../services/auth.service';
+import { AlertService } from '../../../services/alert.service';
 
 @Component({
   selector: 'app-cl-header',
@@ -23,6 +24,7 @@ export class ClHeaderComponent implements OnInit {
   constructor(
     private dialog: MatDialog,
     public authService: AuthService,  // 👈 Hacer público para usar en el template
+    private alertService: AlertService,
     private router: Router
   ) { }
 
@@ -67,9 +69,18 @@ export class ClHeaderComponent implements OnInit {
   }
 
   cerrarSesion(): void {
-    this.usuarioLogueado = null;
-    localStorage.removeItem('usuario');
-    this.mostrarMenuCuenta = false;
+    // Pedir confirmación antes de cerrar sesión
+    this.alertService.confirmar('Cerrar sesión', '¿Estás seguro que deseas cerrar sesión?', 'Cerrar sesión')
+      .then(result => {
+        if (result.isConfirmed) {
+          // Usar método centralizado de AuthService
+          this.authService.logout();
+          this.mostrarMenuCuenta = false;
+          this.alertService.exitoso('Sesión cerrada', 'Has cerrado sesión correctamente');
+          // Redirigir a inicio
+          this.router.navigate(['/cl-body']);
+        }
+      });
   }
  
   

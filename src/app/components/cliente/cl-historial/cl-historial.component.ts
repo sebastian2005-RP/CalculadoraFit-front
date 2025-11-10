@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ResultadosaludService } from '../../../services/resultadosalud.service';
 import { AuthService } from '../../../services/auth.service';
+import { AlertService } from '../../../services/alert.service';
 
 @Component({
   selector: 'app-cl-historial',
@@ -18,6 +19,7 @@ export class ClHistorialComponent implements OnInit {
   constructor(
     private resultadosaludService: ResultadosaludService,
     private authService: AuthService,
+    private alertService: AlertService,
     private router: Router
   ) { }
 
@@ -30,7 +32,7 @@ export class ClHistorialComponent implements OnInit {
     const usuarioId = this.authService.obtenerIdUsuarioActual();
     
     if (!usuarioId) {
-      alert('Debes estar logueado para ver tu historial');
+      this.alertService.error('No Autenticado', 'Debes iniciar sesión para ver tu historial');
       this.router.navigate(['/cl-login']);
       return;
     }
@@ -47,7 +49,7 @@ export class ClHistorialComponent implements OnInit {
       },
       error: (err: any) => {
         console.error('❌ Error al cargar historial:', err);
-        alert('Error al cargar el historial. Intenta de nuevo.');
+        this.alertService.error('Error', 'No pudimos cargar tu historial. Intenta de nuevo.');
         this.cargandoHistorial = false;
       }
     });
@@ -83,24 +85,31 @@ export class ClHistorialComponent implements OnInit {
     elemento.click();
     document.body.removeChild(elemento);
     
-    alert('✅ Descarga iniciada');
+    this.alertService.toast('📥 Descarga iniciada correctamente', 'success');
   }
 
   // 🗑️ Eliminar resultado del historial
   eliminarResultado(id: number) {
-    if (confirm('¿Estás seguro de que deseas eliminar este resultado?')) {
-      this.resultadosaludService.eliminarResultado(id).subscribe({
-        next: () => {
-          this.historialResultados = this.historialResultados.filter(r => r.id !== id);
-          this.cerrarDetalleResultado();
-          alert('✅ Resultado eliminado correctamente');
-        },
-        error: (err: any) => {
-          console.error('❌ Error al eliminar:', err);
-          alert('Error al eliminar el resultado');
-        }
-      });
-    }
+    this.alertService.confirmar(
+      '¿Eliminar Resultado?',
+      'Esta acción no se puede deshacer. El resultado será eliminado permanentemente.'
+    ).then((result) => {
+      if (result.isConfirmed) {
+        this.alertService.cargando('Eliminando...');
+        
+        this.resultadosaludService.eliminarResultado(id).subscribe({
+          next: () => {
+            this.historialResultados = this.historialResultados.filter(r => r.id !== id);
+            this.cerrarDetalleResultado();
+            this.alertService.exitoso('Eliminado', 'El resultado ha sido eliminado correctamente');
+          },
+          error: (err: any) => {
+            console.error('❌ Error al eliminar:', err);
+            this.alertService.error('Error', 'No pudimos eliminar el resultado');
+          }
+        });
+      }
+    });
   }
 
   // 🔍 Filtrar resultados por búsqueda

@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { AuthService } from '../../../services/auth.service';
 import { UsuarioService } from '../../../services/usuario.service';
 import { Usuario } from '../../../models/usuario.model';
+import { AlertService } from '../../../services/alert.service';
 
 @Component({
   selector: 'app-cl-configuracion',
@@ -49,7 +50,8 @@ export class ClConfiguracionComponent implements OnInit {
 
   constructor(
     private authService: AuthService,
-    private usuarioService: UsuarioService
+    private usuarioService: UsuarioService,
+    private alertService: AlertService
   ) { }
 
   ngOnInit(): void {
@@ -80,7 +82,7 @@ export class ClConfiguracionComponent implements OnInit {
     // TODO: Implementar llamada al servicio para guardar cambios
     setTimeout(() => {
       this.cargando = false;
-      this.mostrarExito('Perfil actualizado correctamente');
+      this.alertService.exitoso('Perfil Actualizado', 'Tus cambios han sido guardados correctamente');
     }, 1500);
   }
 
@@ -98,21 +100,21 @@ export class ClConfiguracionComponent implements OnInit {
         passwordNueva: '',
         passwordConfirmar: ''
       };
-      this.mostrarExito('Contraseña actualizada correctamente');
+      this.alertService.exitoso('Contraseña Actualizada', 'Tu contraseña ha sido cambiada correctamente');
     }, 1500);
   }
 
   validarPassword(): boolean {
     if (!this.formSeguridad.passwordActual) {
-      this.mostrarError('Ingresa tu contraseña actual');
+      this.alertService.advertencia('Campo Vacío', 'Ingresa tu contraseña actual');
       return false;
     }
     if (!this.formSeguridad.passwordNueva || this.formSeguridad.passwordNueva.length < 6) {
-      this.mostrarError('La nueva contraseña debe tener al menos 6 caracteres');
+      this.alertService.advertencia('Contraseña Débil', 'La nueva contraseña debe tener al menos 6 caracteres');
       return false;
     }
     if (this.formSeguridad.passwordNueva !== this.formSeguridad.passwordConfirmar) {
-      this.mostrarError('Las contraseñas no coinciden');
+      this.alertService.error('Contraseñas No Coinciden', 'Las contraseñas no son iguales');
       return false;
     }
     return true;
@@ -123,7 +125,7 @@ export class ClConfiguracionComponent implements OnInit {
     // TODO: Implementar llamada al servicio
     setTimeout(() => {
       this.cargando = false;
-      this.mostrarExito('Configuración de privacidad actualizada');
+      this.alertService.exitoso('Privacidad Actualizada', 'Tus configuraciones de privacidad han sido guardadas');
     }, 1500);
   }
 
@@ -132,42 +134,31 @@ export class ClConfiguracionComponent implements OnInit {
     // TODO: Implementar llamada al servicio
     setTimeout(() => {
       this.cargando = false;
-      this.mostrarExito('Preferencias de notificaciones guardadas');
+      this.alertService.exitoso('Notificaciones Actualizadas', 'Tus preferencias de notificaciones han sido guardadas');
     }, 1500);
   }
 
   descargarDatos(): void {
-    this.mostrarExito('Descargando tus datos...');
+    this.alertService.info('Descargando Datos', 'Tu información está siendo descargada...');
     // TODO: Implementar descarga de datos en JSON
   }
 
   eliminarCuenta(): void {
-    const confirmacion = confirm(
-      '⚠️ ¿Estás seguro? Esta acción no se puede deshacer. Se eliminarán todos tus datos y no podrás acceder a tu cuenta.'
-    );
-    
-    if (confirmacion) {
-      this.cargando = true;
-      // TODO: Implementar eliminación de cuenta
-      setTimeout(() => {
-        this.cargando = false;
-        this.mostrarExito('Cuenta eliminada correctamente');
-        // Redirigir a inicio
+    this.alertService.confirmar(
+      '⚠️ ¡Atención!',
+      'Esta acción es irreversible. Se eliminarán todos tus datos. ¿Estás seguro?',
+      'Sí, Eliminar'
+    ).then((result) => {
+      if (result.isConfirmed) {
+        this.alertService.cargando('Eliminando cuenta...');
         setTimeout(() => {
-          window.location.href = '/inicio';
-        }, 2000);
-      }, 1500);
-    }
-  }
-
-  mostrarExito(mensaje: string): void {
-    this.mensajeExito = mensaje;
-    setTimeout(() => this.limpiarMensajes(), 4000);
-  }
-
-  mostrarError(mensaje: string): void {
-    this.mensajeError = mensaje;
-    setTimeout(() => this.limpiarMensajes(), 4000);
+          this.alertService.exitoso('Cuenta Eliminada', 'Tu cuenta ha sido eliminada exitosamente');
+          setTimeout(() => {
+            window.location.href = '/inicio';
+          }, 2000);
+        }, 1500);
+      }
+    });
   }
 
   limpiarMensajes(): void {

@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ContactoService } from '../../../services/contacto.service';
 import { Contacto } from '../../../models/contacto.model';
+import { AlertService } from '../../../services/alert.service';
 
 @Component({
   selector: 'app-cl-contacto',
@@ -37,27 +38,40 @@ export class ClContactoComponent implements OnInit {
   enviado = false;
   cargando = false;
 
-  constructor(private contactoService: ContactoService) { }
+  constructor(
+    private contactoService: ContactoService,
+    private alertService: AlertService
+  ) { }
 
   ngOnInit(): void {}
 
   enviarFormulario() {
     if (!this.contacto.nombreCompleto || !this.contacto.email || !this.contacto.asunto || !this.contacto.mensaje) {
-      alert('Por favor, completa todos los campos obligatorios.');
+      this.alertService.advertencia('Campos Incompletos', 'Por favor, completa todos los campos obligatorios.');
       return;
     }
 
+    this.alertService.cargando('Enviando tu mensaje...');
     this.cargando = true;
+    
     this.contactoService.crearContacto(this.contacto).subscribe({
       next: (res) => {
         console.log('Contacto enviado:', res);
         this.enviado = true;
-        this.contacto = { nombreCompleto: '', email: '', telefono: '', asunto: '', mensaje: '' }; // limpiar formulario
+        this.contacto = { nombreCompleto: '', email: '', telefono: '', asunto: '', mensaje: '' };
         this.cargando = false;
+        this.alertService.exitoso(
+          '¡Mensaje Enviado!',
+          'Gracias por tu mensaje. Nos pondremos en contacto pronto.'
+        );
       },
       error: (err) => {
         console.error('Error al enviar contacto:', err);
         this.cargando = false;
+        this.alertService.error(
+          'Error al Enviar',
+          'No pudimos enviar tu mensaje. Intenta de nuevo más tarde.'
+        );
       }
     });
   }

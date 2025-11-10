@@ -629,3 +629,158 @@
     transform: scale(1.1);
     transition: all 0.3s ease;
 }
+
+/* 🦠 ESTILOS PARA SECCIÓN DE ENFERMEDADES */
+.enfermedades-section {
+    margin-bottom: 25px;
+}
+
+.enfermedades-section .chart-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    padding: 25px;
+}
+
+.badge-info {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-left: 10px;
+    display: inline-block;
+}
+
+.btn-clear-filter {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-left: 10px;
+    transition: all 0.3s ease;
+}
+
+.btn-clear-filter:hover {
+    background: #c0392b;
+    transform: scale(1.05);
+}
+
+.no-data {
+    text-align: center;
+    padding: 40px;
+    color: var(--gray);
+}
+
+.no-data i {
+    font-size: 48px;
+    margin-bottom: 15px;
+    opacity: 0.5;
+}
+
+.no-data p {
+    font-size: 16px;
+    margin: 0;
+}
+
+/* Lista de usuarios filtrados */
+.usuarios-filtrados {
+    margin-top: 25px;
+    padding-top: 25px;
+    border-top: 2px solid #f0f0f0;
+}
+
+.usuarios-filtrados h4 {
+    font-size: 16px;
+    color: var(--dark);
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.usuarios-list {
+    display: grid;
+    gap: 12px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.usuario-item {
+    background: #f8f9fa;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border-left: 3px solid #3498db;
+    transition: all 0.3s ease;
+}
+
+.usuario-item:hover {
+    background: #e9ecef;
+    transform: translateX(5px);
+}
+
+.usuario-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.usuario-info i {
+    font-size: 24px;
+    color: #3498db;
+}
+
+.usuario-detalles {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.usuario-id {
+    font-weight: 600;
+    color: var(--dark);
+    font-size: 14px;
+}
+
+.usuario-datos {
+    font-size: 12px;
+    color: var(--gray);
+}
+
+/* Scrollbar personalizado para lista de usuarios */
+.usuarios-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.usuarios-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.usuarios-list::-webkit-scrollbar-thumb {
+    background: #3498db;
+    border-radius: 10px;
+}
+
+.usuarios-list::-webkit-scrollbar-thumb:hover {
+    background: #2980b9;
+}
+
+/* Responsive para enfermedades */
+@media (max-width: 768px) {
+    .usuarios-list {
+        max-height: 200px;
+    }
+    
+    .usuario-item {
+        padding: 10px;
+    }
+    
+    .usuario-info i {
+        font-size: 20px;
+    }
+}

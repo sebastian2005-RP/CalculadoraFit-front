@@ -4,6 +4,7 @@ import { ResultadosaludService } from '../../../services/resultadosalud.service'
 import { Calculadora } from '../../../models/calculadora.model';
 import { ResultadoSalud } from '../../../models/resultadosalud.model';
 import { AuthService } from '../../../services/auth.service';
+import { AlertService } from '../../../services/alert.service';
 
 @Component({
   selector: 'app-cl-calculadora',
@@ -37,7 +38,8 @@ export class ClCalculadoraComponent implements OnInit {
   constructor(
     private calculadoraService: CalculadoraService,
     private resultadosaludService: ResultadosaludService,
-    private authService: AuthService
+    private authService: AuthService,
+    private alertService: AlertService
   ) { }
 
   ngOnInit(): void {
@@ -52,7 +54,7 @@ export class ClCalculadoraComponent implements OnInit {
 
   enviarFormulario() {
     if (!this.calculadora.genero || !this.calculadora.edad || !this.calculadora.peso || !this.calculadora.altura || !this.calculadora.nivelActividad || !this.calculadora.objetivoSalud) {
-      alert('Por favor completa todos los campos obligatorios');
+      this.alertService.advertencia('Campos incompletos', 'Por favor completa todos los campos obligatorios');
       return;
     }
 
@@ -73,12 +75,12 @@ export class ClCalculadoraComponent implements OnInit {
         
         this.cargando = false;
         this.mostrarModal = true;
-        alert('Registro guardado correctamente ✅');
+        this.alertService.exitoso('Registro guardado', 'Registro guardado correctamente ✅');
       },
       error: (err) => {
         console.error('Error al guardar registro:', err);
         this.cargando = false;
-        alert('❌ Error al guardar');
+        this.alertService.error('Error', 'No se pudo guardar el registro');
       }
     });
   }
@@ -407,7 +409,7 @@ export class ClCalculadoraComponent implements OnInit {
     
     if (!usuarioCompleto || !usuarioCompleto.id) {
       console.error('❌ No hay usuario logueado o ID inválido');
-      alert('❌ Debes estar logueado para guardar los resultados');
+      this.alertService.advertencia('No autenticado', 'Debes iniciar sesión para guardar los resultados');
       return;
     }
     
@@ -415,7 +417,7 @@ export class ClCalculadoraComponent implements OnInit {
     if (!this.resultados || !this.resultados.imc || !this.resultados.pesoIdeal || 
         !this.resultados.calorias || !this.resultados.agua) {
       console.error('❌ Resultados incompletos o inválidos:', this.resultados);
-      alert('❌ Error: Los cálculos no se completaron correctamente. Intenta de nuevo.');
+      this.alertService.error('Cálculos incompletos', 'Los cálculos no se completaron correctamente. Intenta de nuevo.');
       return;
     }
     
@@ -423,7 +425,7 @@ export class ClCalculadoraComponent implements OnInit {
     if (isNaN(this.resultados.imc) || isNaN(this.resultados.pesoIdeal) || 
         isNaN(this.resultados.calorias) || isNaN(this.resultados.agua)) {
       console.error('❌ Valores inválidos detectados (NaN):', this.resultados);
-      alert('❌ Error en los cálculos. Verifica que todos los datos sean números válidos.');
+      this.alertService.error('Valores inválidos', 'Verifica que todos los datos sean números válidos.');
       return;
     }
     
@@ -453,7 +455,7 @@ export class ClCalculadoraComponent implements OnInit {
     // 🔍 Validar que diagnóstico y recomendaciones no están vacíos
     if (!diagnostico || !recomendaciones) {
       console.error('❌ Diagnóstico o recomendaciones vacías');
-      alert('❌ Error al generar diagnóstico o recomendaciones');
+      this.alertService.error('Error', 'No se pudo generar diagnóstico o recomendaciones');
       return;
     }
     
@@ -474,12 +476,12 @@ export class ClCalculadoraComponent implements OnInit {
     this.resultadosaludService.guardarResultadoConUsuarioId(resultado, usuarioCompleto.id!).subscribe({
       next: (res: ResultadoSalud) => {
         console.log('✅ Resultado guardado exitosamente en BD:', res);
-        alert('✅ Datos guardados en tabla resultado_salud');
+        this.alertService.exitoso('Guardado', 'Datos guardados correctamente');
       },
       error: (err: any) => {
         console.error('❌ Error al guardar resultado en BD:', err);
         console.error('📋 Detalles del error:', err.error || err.message || err);
-        alert('❌ Error al guardar en tabla resultado_salud. Revisa la consola.');
+        this.alertService.error('Error al guardar', 'No se pudo guardar en resultado_salud. Revisa la consola.');
       }
     });
   }
@@ -493,7 +495,7 @@ export class ClCalculadoraComponent implements OnInit {
     
     if (!usuarioCompleto || !usuarioCompleto.id) {
       console.error('❌ No hay usuario logueado para hacer el test');
-      alert('❌ Debes estar logueado para hacer el test');
+      this.alertService.advertencia('No autenticado', 'Debes estar logueado para hacer el test');
       return;
     }
     
@@ -513,11 +515,11 @@ export class ClCalculadoraComponent implements OnInit {
     this.resultadosaludService.guardarResultadoConUsuarioId(datosPrueba, usuarioCompleto.id!).subscribe({
       next: (res: ResultadoSalud) => {
         console.log('✅ Test exitoso - Backend funcionando:', res);
-        alert('✅ Backend está funcionando correctamente!');
+        this.alertService.exitoso('Test exitoso', 'Backend está funcionando correctamente!');
       },
       error: (err: any) => {
         console.error('❌ Test falló - Problema con backend:', err);
-        alert('❌ Problema de conexión con backend. Revisa la consola.');
+        this.alertService.error('Error', 'Problema de conexión con backend. Revisa la consola.');
       }
     });
   }
